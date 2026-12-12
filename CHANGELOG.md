@@ -4,7 +4,8 @@
 
 Breaking: the windowed-consent mode of maintenance events is removed. It
 was never enabled in production, so no server ever sent these fields with a
-value, and calling the removed RPC was always refused.
+meaningful value, and calling the removed RPC was always refused. REST
+responses did carry the keys at their defaults (see Compatibility).
 
 ### Removed
 
@@ -41,11 +42,26 @@ Fields (numbers and names are now `reserved` and will never be reused):
 
 ### Compatibility
 
-- Wire: compatible. A client built from an older release still talks to the
-  server. Protobuf and JSON parsers ignore unknown fields, so the removed
-  fields simply stay unset. A request that still sets
-  `AckMaintenanceEventRequest.window_version` is accepted and the value is
-  ignored.
+- Binary protobuf (gRPC): compatible in both directions. Unknown fields are
+  ignored, so a client and a server from different releases keep talking and
+  the removed fields stay unset.
+- REST requests: a client built from an older release still talks to the new
+  server. The gateway ignores unknown JSON fields, so a request that still
+  sets `AckMaintenanceEventRequest.window_version` is accepted and the value
+  is ignored.
+- REST responses: the keys of the removed fields are gone. The gateway emits
+  unpopulated fields, so a server from before the removal returned them on
+  every `MaintenanceEvent` at their defaults (for example
+  `"windowVersion": 0`, `"workPeriods": []`, `"authRevision": "0"`,
+  `"consentRevision": "0"`). The new server omits them. A consumer that
+  checks for those keys sees the difference.
+- REST responses from an older server, read with this release: a strict JSON
+  decoder rejects the keys it no longer knows (Go `protojson.Unmarshal`
+  returns `unknown field "windowVersion"`). Upgrade the server first, or
+  decode with unknown fields ignored (Go
+  `protojson.UnmarshalOptions{DiscardUnknown: true}`, Python
+  `json_format.Parse(..., ignore_unknown_fields=True)`). The same applies to
+  stored responses replayed later.
 - REST: `POST /api/v1/maintenance-events/{event_id}/withdraw-ack` no longer
   exists and returns 404 (Not Found).
 - Source: breaking for the generated SDKs. Go code that reads or sets the
