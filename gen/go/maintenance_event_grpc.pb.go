@@ -19,13 +19,18 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	MaintenanceEventService_ListMaintenanceEvents_FullMethodName             = "/firebird.api.v1.MaintenanceEventService/ListMaintenanceEvents"
-	MaintenanceEventService_GetMaintenanceEvent_FullMethodName               = "/firebird.api.v1.MaintenanceEventService/GetMaintenanceEvent"
-	MaintenanceEventService_AddMaintenanceEventComment_FullMethodName        = "/firebird.api.v1.MaintenanceEventService/AddMaintenanceEventComment"
-	MaintenanceEventService_CreateMaintenanceEventForInstance_FullMethodName = "/firebird.api.v1.MaintenanceEventService/CreateMaintenanceEventForInstance"
-	MaintenanceEventService_AckMaintenanceEvent_FullMethodName               = "/firebird.api.v1.MaintenanceEventService/AckMaintenanceEvent"
-	MaintenanceEventService_WithdrawMaintenanceEventAck_FullMethodName       = "/firebird.api.v1.MaintenanceEventService/WithdrawMaintenanceEventAck"
-	MaintenanceEventService_AckMaintenanceEventsForInstance_FullMethodName   = "/firebird.api.v1.MaintenanceEventService/AckMaintenanceEventsForInstance"
+	MaintenanceEventService_ListMaintenanceEvents_FullMethodName                    = "/firebird.api.v1.MaintenanceEventService/ListMaintenanceEvents"
+	MaintenanceEventService_GetMaintenanceEvent_FullMethodName                      = "/firebird.api.v1.MaintenanceEventService/GetMaintenanceEvent"
+	MaintenanceEventService_AddMaintenanceEventComment_FullMethodName               = "/firebird.api.v1.MaintenanceEventService/AddMaintenanceEventComment"
+	MaintenanceEventService_CreateMaintenanceEventForInstance_FullMethodName        = "/firebird.api.v1.MaintenanceEventService/CreateMaintenanceEventForInstance"
+	MaintenanceEventService_AckMaintenanceEvent_FullMethodName                      = "/firebird.api.v1.MaintenanceEventService/AckMaintenanceEvent"
+	MaintenanceEventService_WithdrawMaintenanceEventAck_FullMethodName              = "/firebird.api.v1.MaintenanceEventService/WithdrawMaintenanceEventAck"
+	MaintenanceEventService_AckMaintenanceEventsForInstance_FullMethodName          = "/firebird.api.v1.MaintenanceEventService/AckMaintenanceEventsForInstance"
+	MaintenanceEventService_StartMaintenanceEventAttachmentUpload_FullMethodName    = "/firebird.api.v1.MaintenanceEventService/StartMaintenanceEventAttachmentUpload"
+	MaintenanceEventService_CompleteMaintenanceEventAttachmentUpload_FullMethodName = "/firebird.api.v1.MaintenanceEventService/CompleteMaintenanceEventAttachmentUpload"
+	MaintenanceEventService_AbortMaintenanceEventAttachmentUpload_FullMethodName    = "/firebird.api.v1.MaintenanceEventService/AbortMaintenanceEventAttachmentUpload"
+	MaintenanceEventService_ListMaintenanceEventAttachments_FullMethodName          = "/firebird.api.v1.MaintenanceEventService/ListMaintenanceEventAttachments"
+	MaintenanceEventService_GetMaintenanceEventAttachment_FullMethodName            = "/firebird.api.v1.MaintenanceEventService/GetMaintenanceEventAttachment"
 )
 
 // MaintenanceEventServiceClient is the client API for MaintenanceEventService service.
@@ -48,6 +53,28 @@ type MaintenanceEventServiceClient interface {
 	// deadline for this window version; refused once provider work started.
 	WithdrawMaintenanceEventAck(ctx context.Context, in *WithdrawMaintenanceEventAckRequest, opts ...grpc.CallOption) (*MaintenanceEventResponse, error)
 	AckMaintenanceEventsForInstance(ctx context.Context, in *AckMaintenanceEventsForInstanceRequest, opts ...grpc.CallOption) (*MaintenanceEventResponse, error)
+	// StartMaintenanceEventAttachmentUpload declares a file (a gzip log bundle)
+	// to attach to the caller's own tenant-created, non-cleared event and opens
+	// a multipart upload session. Upload the parts over plain HTTP
+	// (PUT /api/v1/maintenance-events/{event_id}/attachments/{attachment_id}/parts/{part_number},
+	// raw binary body), then call CompleteMaintenanceEventAttachmentUpload. An
+	// attachment never changes status or acknowledgement. Supports the
+	// Idempotency-Key header.
+	StartMaintenanceEventAttachmentUpload(ctx context.Context, in *StartMaintenanceEventAttachmentUploadRequest, opts ...grpc.CallOption) (*StartMaintenanceEventAttachmentUploadResponse, error)
+	// CompleteMaintenanceEventAttachmentUpload finalizes a PENDING upload: the
+	// parts must be contiguous (1..N), the total size must equal size_bytes, the
+	// stored bytes must hash to the declared sha256 and start with the gzip
+	// header. A mismatch fails the attachment (state FAILED) and discards the
+	// bytes. Completing an already COMPLETED attachment returns it unchanged.
+	CompleteMaintenanceEventAttachmentUpload(ctx context.Context, in *CompleteMaintenanceEventAttachmentUploadRequest, opts ...grpc.CallOption) (*MaintenanceEventAttachmentResponse, error)
+	// AbortMaintenanceEventAttachmentUpload discards a PENDING upload and its
+	// parts. Aborting an already ABORTED, EXPIRED or FAILED attachment returns it
+	// unchanged; a COMPLETED attachment cannot be deleted by the tenant.
+	AbortMaintenanceEventAttachmentUpload(ctx context.Context, in *AbortMaintenanceEventAttachmentUploadRequest, opts ...grpc.CallOption) (*MaintenanceEventAttachmentResponse, error)
+	ListMaintenanceEventAttachments(ctx context.Context, in *ListMaintenanceEventAttachmentsRequest, opts ...grpc.CallOption) (*ListMaintenanceEventAttachmentsResponse, error)
+	// GetMaintenanceEventAttachment returns the attachment metadata; while the
+	// upload is PENDING it also lists the parts received so far (for resume).
+	GetMaintenanceEventAttachment(ctx context.Context, in *GetMaintenanceEventAttachmentRequest, opts ...grpc.CallOption) (*GetMaintenanceEventAttachmentResponse, error)
 }
 
 type maintenanceEventServiceClient struct {
@@ -128,6 +155,56 @@ func (c *maintenanceEventServiceClient) AckMaintenanceEventsForInstance(ctx cont
 	return out, nil
 }
 
+func (c *maintenanceEventServiceClient) StartMaintenanceEventAttachmentUpload(ctx context.Context, in *StartMaintenanceEventAttachmentUploadRequest, opts ...grpc.CallOption) (*StartMaintenanceEventAttachmentUploadResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StartMaintenanceEventAttachmentUploadResponse)
+	err := c.cc.Invoke(ctx, MaintenanceEventService_StartMaintenanceEventAttachmentUpload_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *maintenanceEventServiceClient) CompleteMaintenanceEventAttachmentUpload(ctx context.Context, in *CompleteMaintenanceEventAttachmentUploadRequest, opts ...grpc.CallOption) (*MaintenanceEventAttachmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MaintenanceEventAttachmentResponse)
+	err := c.cc.Invoke(ctx, MaintenanceEventService_CompleteMaintenanceEventAttachmentUpload_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *maintenanceEventServiceClient) AbortMaintenanceEventAttachmentUpload(ctx context.Context, in *AbortMaintenanceEventAttachmentUploadRequest, opts ...grpc.CallOption) (*MaintenanceEventAttachmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MaintenanceEventAttachmentResponse)
+	err := c.cc.Invoke(ctx, MaintenanceEventService_AbortMaintenanceEventAttachmentUpload_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *maintenanceEventServiceClient) ListMaintenanceEventAttachments(ctx context.Context, in *ListMaintenanceEventAttachmentsRequest, opts ...grpc.CallOption) (*ListMaintenanceEventAttachmentsResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ListMaintenanceEventAttachmentsResponse)
+	err := c.cc.Invoke(ctx, MaintenanceEventService_ListMaintenanceEventAttachments_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *maintenanceEventServiceClient) GetMaintenanceEventAttachment(ctx context.Context, in *GetMaintenanceEventAttachmentRequest, opts ...grpc.CallOption) (*GetMaintenanceEventAttachmentResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GetMaintenanceEventAttachmentResponse)
+	err := c.cc.Invoke(ctx, MaintenanceEventService_GetMaintenanceEventAttachment_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // MaintenanceEventServiceServer is the server API for MaintenanceEventService service.
 // All implementations must embed UnimplementedMaintenanceEventServiceServer
 // for forward compatibility.
@@ -148,6 +225,28 @@ type MaintenanceEventServiceServer interface {
 	// deadline for this window version; refused once provider work started.
 	WithdrawMaintenanceEventAck(context.Context, *WithdrawMaintenanceEventAckRequest) (*MaintenanceEventResponse, error)
 	AckMaintenanceEventsForInstance(context.Context, *AckMaintenanceEventsForInstanceRequest) (*MaintenanceEventResponse, error)
+	// StartMaintenanceEventAttachmentUpload declares a file (a gzip log bundle)
+	// to attach to the caller's own tenant-created, non-cleared event and opens
+	// a multipart upload session. Upload the parts over plain HTTP
+	// (PUT /api/v1/maintenance-events/{event_id}/attachments/{attachment_id}/parts/{part_number},
+	// raw binary body), then call CompleteMaintenanceEventAttachmentUpload. An
+	// attachment never changes status or acknowledgement. Supports the
+	// Idempotency-Key header.
+	StartMaintenanceEventAttachmentUpload(context.Context, *StartMaintenanceEventAttachmentUploadRequest) (*StartMaintenanceEventAttachmentUploadResponse, error)
+	// CompleteMaintenanceEventAttachmentUpload finalizes a PENDING upload: the
+	// parts must be contiguous (1..N), the total size must equal size_bytes, the
+	// stored bytes must hash to the declared sha256 and start with the gzip
+	// header. A mismatch fails the attachment (state FAILED) and discards the
+	// bytes. Completing an already COMPLETED attachment returns it unchanged.
+	CompleteMaintenanceEventAttachmentUpload(context.Context, *CompleteMaintenanceEventAttachmentUploadRequest) (*MaintenanceEventAttachmentResponse, error)
+	// AbortMaintenanceEventAttachmentUpload discards a PENDING upload and its
+	// parts. Aborting an already ABORTED, EXPIRED or FAILED attachment returns it
+	// unchanged; a COMPLETED attachment cannot be deleted by the tenant.
+	AbortMaintenanceEventAttachmentUpload(context.Context, *AbortMaintenanceEventAttachmentUploadRequest) (*MaintenanceEventAttachmentResponse, error)
+	ListMaintenanceEventAttachments(context.Context, *ListMaintenanceEventAttachmentsRequest) (*ListMaintenanceEventAttachmentsResponse, error)
+	// GetMaintenanceEventAttachment returns the attachment metadata; while the
+	// upload is PENDING it also lists the parts received so far (for resume).
+	GetMaintenanceEventAttachment(context.Context, *GetMaintenanceEventAttachmentRequest) (*GetMaintenanceEventAttachmentResponse, error)
 	mustEmbedUnimplementedMaintenanceEventServiceServer()
 }
 
@@ -178,6 +277,21 @@ func (UnimplementedMaintenanceEventServiceServer) WithdrawMaintenanceEventAck(co
 }
 func (UnimplementedMaintenanceEventServiceServer) AckMaintenanceEventsForInstance(context.Context, *AckMaintenanceEventsForInstanceRequest) (*MaintenanceEventResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method AckMaintenanceEventsForInstance not implemented")
+}
+func (UnimplementedMaintenanceEventServiceServer) StartMaintenanceEventAttachmentUpload(context.Context, *StartMaintenanceEventAttachmentUploadRequest) (*StartMaintenanceEventAttachmentUploadResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartMaintenanceEventAttachmentUpload not implemented")
+}
+func (UnimplementedMaintenanceEventServiceServer) CompleteMaintenanceEventAttachmentUpload(context.Context, *CompleteMaintenanceEventAttachmentUploadRequest) (*MaintenanceEventAttachmentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method CompleteMaintenanceEventAttachmentUpload not implemented")
+}
+func (UnimplementedMaintenanceEventServiceServer) AbortMaintenanceEventAttachmentUpload(context.Context, *AbortMaintenanceEventAttachmentUploadRequest) (*MaintenanceEventAttachmentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method AbortMaintenanceEventAttachmentUpload not implemented")
+}
+func (UnimplementedMaintenanceEventServiceServer) ListMaintenanceEventAttachments(context.Context, *ListMaintenanceEventAttachmentsRequest) (*ListMaintenanceEventAttachmentsResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method ListMaintenanceEventAttachments not implemented")
+}
+func (UnimplementedMaintenanceEventServiceServer) GetMaintenanceEventAttachment(context.Context, *GetMaintenanceEventAttachmentRequest) (*GetMaintenanceEventAttachmentResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMaintenanceEventAttachment not implemented")
 }
 func (UnimplementedMaintenanceEventServiceServer) mustEmbedUnimplementedMaintenanceEventServiceServer() {
 }
@@ -327,6 +441,96 @@ func _MaintenanceEventService_AckMaintenanceEventsForInstance_Handler(srv interf
 	return interceptor(ctx, in, info, handler)
 }
 
+func _MaintenanceEventService_StartMaintenanceEventAttachmentUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StartMaintenanceEventAttachmentUploadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MaintenanceEventServiceServer).StartMaintenanceEventAttachmentUpload(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MaintenanceEventService_StartMaintenanceEventAttachmentUpload_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MaintenanceEventServiceServer).StartMaintenanceEventAttachmentUpload(ctx, req.(*StartMaintenanceEventAttachmentUploadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MaintenanceEventService_CompleteMaintenanceEventAttachmentUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CompleteMaintenanceEventAttachmentUploadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MaintenanceEventServiceServer).CompleteMaintenanceEventAttachmentUpload(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MaintenanceEventService_CompleteMaintenanceEventAttachmentUpload_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MaintenanceEventServiceServer).CompleteMaintenanceEventAttachmentUpload(ctx, req.(*CompleteMaintenanceEventAttachmentUploadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MaintenanceEventService_AbortMaintenanceEventAttachmentUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AbortMaintenanceEventAttachmentUploadRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MaintenanceEventServiceServer).AbortMaintenanceEventAttachmentUpload(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MaintenanceEventService_AbortMaintenanceEventAttachmentUpload_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MaintenanceEventServiceServer).AbortMaintenanceEventAttachmentUpload(ctx, req.(*AbortMaintenanceEventAttachmentUploadRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MaintenanceEventService_ListMaintenanceEventAttachments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListMaintenanceEventAttachmentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MaintenanceEventServiceServer).ListMaintenanceEventAttachments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MaintenanceEventService_ListMaintenanceEventAttachments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MaintenanceEventServiceServer).ListMaintenanceEventAttachments(ctx, req.(*ListMaintenanceEventAttachmentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _MaintenanceEventService_GetMaintenanceEventAttachment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMaintenanceEventAttachmentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(MaintenanceEventServiceServer).GetMaintenanceEventAttachment(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: MaintenanceEventService_GetMaintenanceEventAttachment_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(MaintenanceEventServiceServer).GetMaintenanceEventAttachment(ctx, req.(*GetMaintenanceEventAttachmentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // MaintenanceEventService_ServiceDesc is the grpc.ServiceDesc for MaintenanceEventService service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -361,6 +565,26 @@ var MaintenanceEventService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "AckMaintenanceEventsForInstance",
 			Handler:    _MaintenanceEventService_AckMaintenanceEventsForInstance_Handler,
+		},
+		{
+			MethodName: "StartMaintenanceEventAttachmentUpload",
+			Handler:    _MaintenanceEventService_StartMaintenanceEventAttachmentUpload_Handler,
+		},
+		{
+			MethodName: "CompleteMaintenanceEventAttachmentUpload",
+			Handler:    _MaintenanceEventService_CompleteMaintenanceEventAttachmentUpload_Handler,
+		},
+		{
+			MethodName: "AbortMaintenanceEventAttachmentUpload",
+			Handler:    _MaintenanceEventService_AbortMaintenanceEventAttachmentUpload_Handler,
+		},
+		{
+			MethodName: "ListMaintenanceEventAttachments",
+			Handler:    _MaintenanceEventService_ListMaintenanceEventAttachments_Handler,
+		},
+		{
+			MethodName: "GetMaintenanceEventAttachment",
+			Handler:    _MaintenanceEventService_GetMaintenanceEventAttachment_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

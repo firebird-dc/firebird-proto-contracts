@@ -1021,6 +1021,217 @@
         ]
       }
     },
+    "/maintenance-events/{eventId}/attachments": {
+      "get": {
+        "summary": "List the attachments of a maintenance event",
+        "operationId": "MaintenanceEventService_ListMaintenanceEventAttachments",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/v1ListMaintenanceEventAttachmentsResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "eventId",
+            "description": "Maintenance event resource ID (format: maintenance-event.ULID)",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pageSize",
+            "description": "Page size (default 50, max 200)",
+            "in": "query",
+            "required": false,
+            "type": "integer",
+            "format": "int32"
+          },
+          {
+            "name": "pageToken",
+            "description": "Page token from a previous response",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Breakfix"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "post": {
+        "summary": "Start an attachment upload on a tenant-reported maintenance event",
+        "description": "Declares one file to attach to the caller's own tenant-created, non-cleared maintenance event. Only `application/gzip` with a `.gz` or `.tgz` filename is accepted, up to 256 MiB, at most 20 stored or in-progress attachments per event.\n\nUpload flow:\n1) Start — this call. Returns the attachment (state PENDING), `part_size_bytes`, `part_count` and `expires_at`.\n2) Upload parts — `PUT /api/v1/maintenance-events/{event_id}/attachments/{attachment_id}/parts/{part_number}` with the raw bytes of each part (1..part_count). Every part except the last must be exactly `part_size_bytes`.\n3) Complete — `POST .../attachments/{attachment_id}/complete`. The server checks the total size, the SHA-256 digest and the gzip header, then stores the file (state COMPLETED). The event's `updated_at` changes so `updated_since` polling sees the new file.\n4) Abort — `DELETE .../attachments/{attachment_id}` discards a PENDING upload. A completed attachment cannot be deleted by the tenant.\n\nA PENDING upload that is not completed before `expires_at` expires and its parts are discarded. Download a completed file with `GET .../attachments/{attachment_id}/content`.",
+        "operationId": "MaintenanceEventService_StartMaintenanceEventAttachmentUpload",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/v1StartMaintenanceEventAttachmentUploadResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "eventId",
+            "description": "Maintenance event resource ID (format: maintenance-event.ULID)",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MaintenanceEventServiceStartMaintenanceEventAttachmentUploadBody"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "description": "Optional client-generated key (max 255 bytes) deduplicating retries of this write",
+            "in": "header",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Breakfix"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/maintenance-events/{eventId}/attachments/{attachmentId}": {
+      "get": {
+        "summary": "Get maintenance event attachment metadata",
+        "operationId": "MaintenanceEventService_GetMaintenanceEventAttachment",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/v1GetMaintenanceEventAttachmentResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "eventId",
+            "description": "Maintenance event resource ID (format: maintenance-event.ULID)",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "attachmentId",
+            "description": "Attachment resource ID (format: maintenance-event-attachment.ULID)",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Breakfix"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      },
+      "delete": {
+        "summary": "Abort a pending attachment upload",
+        "operationId": "MaintenanceEventService_AbortMaintenanceEventAttachmentUpload",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/v1MaintenanceEventAttachmentResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "eventId",
+            "description": "Maintenance event resource ID (format: maintenance-event.ULID)",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "attachmentId",
+            "description": "Attachment resource ID (format: maintenance-event-attachment.ULID)",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Breakfix"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
+    "/maintenance-events/{eventId}/attachments/{attachmentId}/complete": {
+      "post": {
+        "summary": "Complete an attachment upload",
+        "operationId": "MaintenanceEventService_CompleteMaintenanceEventAttachmentUpload",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "$ref": "#/definitions/v1MaintenanceEventAttachmentResponse"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "eventId",
+            "description": "Maintenance event resource ID (format: maintenance-event.ULID)",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "attachmentId",
+            "description": "Attachment resource ID (format: maintenance-event-attachment.ULID)",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/MaintenanceEventServiceCompleteMaintenanceEventAttachmentUploadBody"
+            }
+          }
+        ],
+        "tags": [
+          "Breakfix"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          }
+        ]
+      }
+    },
     "/maintenance-events/{eventId}/comments": {
       "post": {
         "summary": "Add a comment to a tenant-reported maintenance event",
@@ -5853,6 +6064,17 @@
         "BYPASSED"
       ]
     },
+    "MaintenanceEventAttachmentStateEnumMaintenanceEventAttachmentState": {
+      "type": "string",
+      "enum": [
+        "PENDING",
+        "COMPLETED",
+        "ABORTED",
+        "EXPIRED",
+        "FAILED",
+        "DELETED"
+      ]
+    },
     "MaintenanceEventCommentAuthorTypeEnumMaintenanceEventCommentAuthorType": {
       "type": "string",
       "enum": [
@@ -5916,6 +6138,37 @@
       },
       "required": [
         "text"
+      ]
+    },
+    "MaintenanceEventServiceCompleteMaintenanceEventAttachmentUploadBody": {
+      "type": "object"
+    },
+    "MaintenanceEventServiceStartMaintenanceEventAttachmentUploadBody": {
+      "type": "object",
+      "properties": {
+        "filename": {
+          "type": "string",
+          "description": "File name ending in .gz or .tgz (max 255 bytes); path components are stripped"
+        },
+        "contentType": {
+          "type": "string",
+          "description": "Must be application/gzip"
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Exact file size in bytes (1..268435456)"
+        },
+        "sha256": {
+          "type": "string",
+          "description": "SHA-256 of the whole file, 64 hex characters"
+        }
+      },
+      "required": [
+        "filename",
+        "contentType",
+        "sizeBytes",
+        "sha256"
       ]
     },
     "MaintenanceEventServiceWithdrawMaintenanceEventAckBody": {
@@ -7441,6 +7694,25 @@
         }
       }
     },
+    "v1GetMaintenanceEventAttachmentResponse": {
+      "type": "object",
+      "properties": {
+        "attachment": {
+          "$ref": "#/definitions/v1MaintenanceEventAttachment"
+        },
+        "uploadedParts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1MaintenanceEventAttachmentPart"
+          },
+          "description": "Parts received so far; listed only while the attachment is PENDING"
+        }
+      },
+      "required": [
+        "attachment"
+      ]
+    },
     "v1GetMaintenanceEventResponse": {
       "type": "object",
       "properties": {
@@ -7858,6 +8130,23 @@
         "nextPageToken": {
           "type": "string",
           "description": "Token for the next page, empty if no more results"
+        }
+      }
+    },
+    "v1ListMaintenanceEventAttachmentsResponse": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/v1MaintenanceEventAttachment"
+          },
+          "description": "Attachments in upload order (oldest first)"
+        },
+        "nextPageToken": {
+          "type": "string",
+          "description": "Token for the next page; empty when there are no more results"
         }
       }
     },
@@ -8366,6 +8655,103 @@
         "status",
         "createdAt",
         "updatedAt"
+      ]
+    },
+    "v1MaintenanceEventAttachment": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Attachment resource ID (format: maintenance-event-attachment.ULID)"
+        },
+        "eventId": {
+          "type": "string",
+          "description": "Parent maintenance event resource ID"
+        },
+        "filename": {
+          "type": "string",
+          "description": "Sanitized file name (ends in .gz or .tgz)"
+        },
+        "contentType": {
+          "type": "string",
+          "description": "Media type; always application/gzip"
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Declared file size in bytes (max 268435456)"
+        },
+        "sha256": {
+          "type": "string",
+          "description": "Declared SHA-256 of the file, lowercase hex; verified on completion"
+        },
+        "state": {
+          "$ref": "#/definitions/MaintenanceEventAttachmentStateEnumMaintenanceEventAttachmentState"
+        },
+        "uploader": {
+          "description": "Who uploaded the file; assigned by the server",
+          "allOf": [
+            {
+              "$ref": "#/definitions/v1MaintenanceEventCommentAuthor"
+            }
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Deadline for completing a PENDING upload"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the upload was verified and stored; unset unless COMPLETED or DELETED"
+        },
+        "failureReason": {
+          "type": "string",
+          "description": "Why completion failed; set only when FAILED"
+        }
+      },
+      "required": [
+        "id",
+        "eventId",
+        "filename",
+        "contentType",
+        "sizeBytes",
+        "sha256",
+        "state",
+        "uploader",
+        "createdAt",
+        "expiresAt"
+      ]
+    },
+    "v1MaintenanceEventAttachmentPart": {
+      "type": "object",
+      "properties": {
+        "partNumber": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Part number (1-based)"
+        },
+        "sizeBytes": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Size of this part in bytes"
+        }
+      }
+    },
+    "v1MaintenanceEventAttachmentResponse": {
+      "type": "object",
+      "properties": {
+        "attachment": {
+          "$ref": "#/definitions/v1MaintenanceEventAttachment"
+        }
+      },
+      "required": [
+        "attachment"
       ]
     },
     "v1MaintenanceEventComment": {
@@ -8979,6 +9365,40 @@
           "description": "Time after which the upload session expires"
         }
       }
+    },
+    "v1StartMaintenanceEventAttachmentUploadResponse": {
+      "type": "object",
+      "properties": {
+        "attachment": {
+          "description": "The created (or idempotently replayed) attachment",
+          "allOf": [
+            {
+              "$ref": "#/definitions/v1MaintenanceEventAttachment"
+            }
+          ]
+        },
+        "partSizeBytes": {
+          "type": "integer",
+          "format": "int64",
+          "description": "Size of every part except the last"
+        },
+        "partCount": {
+          "type": "integer",
+          "format": "int32",
+          "description": "Number of parts to upload (part numbers 1..part_count)"
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Deadline for completing the upload"
+        }
+      },
+      "required": [
+        "attachment",
+        "partSizeBytes",
+        "partCount",
+        "expiresAt"
+      ]
     },
     "v1StorageStatusResponse": {
       "type": "object",
