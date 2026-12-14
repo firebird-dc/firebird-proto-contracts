@@ -49,6 +49,31 @@ class MaintenanceEventServiceStub(object):
                 request_serializer=maintenance__event__pb2.AckMaintenanceEventsForInstanceRequest.SerializeToString,
                 response_deserializer=maintenance__event__pb2.MaintenanceEventResponse.FromString,
                 _registered_method=True)
+        self.StartMaintenanceEventAttachmentUpload = channel.unary_unary(
+                '/firebird.api.v1.MaintenanceEventService/StartMaintenanceEventAttachmentUpload',
+                request_serializer=maintenance__event__pb2.StartMaintenanceEventAttachmentUploadRequest.SerializeToString,
+                response_deserializer=maintenance__event__pb2.StartMaintenanceEventAttachmentUploadResponse.FromString,
+                _registered_method=True)
+        self.CompleteMaintenanceEventAttachmentUpload = channel.unary_unary(
+                '/firebird.api.v1.MaintenanceEventService/CompleteMaintenanceEventAttachmentUpload',
+                request_serializer=maintenance__event__pb2.CompleteMaintenanceEventAttachmentUploadRequest.SerializeToString,
+                response_deserializer=maintenance__event__pb2.MaintenanceEventAttachmentResponse.FromString,
+                _registered_method=True)
+        self.AbortMaintenanceEventAttachmentUpload = channel.unary_unary(
+                '/firebird.api.v1.MaintenanceEventService/AbortMaintenanceEventAttachmentUpload',
+                request_serializer=maintenance__event__pb2.AbortMaintenanceEventAttachmentUploadRequest.SerializeToString,
+                response_deserializer=maintenance__event__pb2.MaintenanceEventAttachmentResponse.FromString,
+                _registered_method=True)
+        self.ListMaintenanceEventAttachments = channel.unary_unary(
+                '/firebird.api.v1.MaintenanceEventService/ListMaintenanceEventAttachments',
+                request_serializer=maintenance__event__pb2.ListMaintenanceEventAttachmentsRequest.SerializeToString,
+                response_deserializer=maintenance__event__pb2.ListMaintenanceEventAttachmentsResponse.FromString,
+                _registered_method=True)
+        self.GetMaintenanceEventAttachment = channel.unary_unary(
+                '/firebird.api.v1.MaintenanceEventService/GetMaintenanceEventAttachment',
+                request_serializer=maintenance__event__pb2.GetMaintenanceEventAttachmentRequest.SerializeToString,
+                response_deserializer=maintenance__event__pb2.GetMaintenanceEventAttachmentResponse.FromString,
+                _registered_method=True)
 
 
 class MaintenanceEventServiceServicer(object):
@@ -105,6 +130,53 @@ class MaintenanceEventServiceServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def StartMaintenanceEventAttachmentUpload(self, request, context):
+        """StartMaintenanceEventAttachmentUpload declares a file (a gzip log bundle)
+        to attach to the caller's own tenant-created, non-cleared event and opens
+        a multipart upload session. Upload the parts over plain HTTP
+        (PUT /api/v1/maintenance-events/{event_id}/attachments/{attachment_id}/parts/{part_number},
+        raw binary body), then call CompleteMaintenanceEventAttachmentUpload. An
+        attachment never changes status or acknowledgement. Supports the
+        Idempotency-Key header.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def CompleteMaintenanceEventAttachmentUpload(self, request, context):
+        """CompleteMaintenanceEventAttachmentUpload finalizes a PENDING upload: the
+        parts must be contiguous (1..N), the total size must equal size_bytes, the
+        stored bytes must hash to the declared sha256 and start with the gzip
+        header. A mismatch fails the attachment (state FAILED) and discards the
+        bytes. Completing an already COMPLETED attachment returns it unchanged.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def AbortMaintenanceEventAttachmentUpload(self, request, context):
+        """AbortMaintenanceEventAttachmentUpload discards a PENDING upload and its
+        parts. Aborting an already ABORTED, EXPIRED or FAILED attachment returns it
+        unchanged; a COMPLETED attachment cannot be deleted by the tenant.
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListMaintenanceEventAttachments(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetMaintenanceEventAttachment(self, request, context):
+        """GetMaintenanceEventAttachment returns the attachment metadata; while the
+        upload is PENDING it also lists the parts received so far (for resume).
+        """
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_MaintenanceEventServiceServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -142,6 +214,31 @@ def add_MaintenanceEventServiceServicer_to_server(servicer, server):
                     servicer.AckMaintenanceEventsForInstance,
                     request_deserializer=maintenance__event__pb2.AckMaintenanceEventsForInstanceRequest.FromString,
                     response_serializer=maintenance__event__pb2.MaintenanceEventResponse.SerializeToString,
+            ),
+            'StartMaintenanceEventAttachmentUpload': grpc.unary_unary_rpc_method_handler(
+                    servicer.StartMaintenanceEventAttachmentUpload,
+                    request_deserializer=maintenance__event__pb2.StartMaintenanceEventAttachmentUploadRequest.FromString,
+                    response_serializer=maintenance__event__pb2.StartMaintenanceEventAttachmentUploadResponse.SerializeToString,
+            ),
+            'CompleteMaintenanceEventAttachmentUpload': grpc.unary_unary_rpc_method_handler(
+                    servicer.CompleteMaintenanceEventAttachmentUpload,
+                    request_deserializer=maintenance__event__pb2.CompleteMaintenanceEventAttachmentUploadRequest.FromString,
+                    response_serializer=maintenance__event__pb2.MaintenanceEventAttachmentResponse.SerializeToString,
+            ),
+            'AbortMaintenanceEventAttachmentUpload': grpc.unary_unary_rpc_method_handler(
+                    servicer.AbortMaintenanceEventAttachmentUpload,
+                    request_deserializer=maintenance__event__pb2.AbortMaintenanceEventAttachmentUploadRequest.FromString,
+                    response_serializer=maintenance__event__pb2.MaintenanceEventAttachmentResponse.SerializeToString,
+            ),
+            'ListMaintenanceEventAttachments': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListMaintenanceEventAttachments,
+                    request_deserializer=maintenance__event__pb2.ListMaintenanceEventAttachmentsRequest.FromString,
+                    response_serializer=maintenance__event__pb2.ListMaintenanceEventAttachmentsResponse.SerializeToString,
+            ),
+            'GetMaintenanceEventAttachment': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetMaintenanceEventAttachment,
+                    request_deserializer=maintenance__event__pb2.GetMaintenanceEventAttachmentRequest.FromString,
+                    response_serializer=maintenance__event__pb2.GetMaintenanceEventAttachmentResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -333,6 +430,141 @@ class MaintenanceEventService(object):
             '/firebird.api.v1.MaintenanceEventService/AckMaintenanceEventsForInstance',
             maintenance__event__pb2.AckMaintenanceEventsForInstanceRequest.SerializeToString,
             maintenance__event__pb2.MaintenanceEventResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def StartMaintenanceEventAttachmentUpload(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/firebird.api.v1.MaintenanceEventService/StartMaintenanceEventAttachmentUpload',
+            maintenance__event__pb2.StartMaintenanceEventAttachmentUploadRequest.SerializeToString,
+            maintenance__event__pb2.StartMaintenanceEventAttachmentUploadResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def CompleteMaintenanceEventAttachmentUpload(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/firebird.api.v1.MaintenanceEventService/CompleteMaintenanceEventAttachmentUpload',
+            maintenance__event__pb2.CompleteMaintenanceEventAttachmentUploadRequest.SerializeToString,
+            maintenance__event__pb2.MaintenanceEventAttachmentResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def AbortMaintenanceEventAttachmentUpload(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/firebird.api.v1.MaintenanceEventService/AbortMaintenanceEventAttachmentUpload',
+            maintenance__event__pb2.AbortMaintenanceEventAttachmentUploadRequest.SerializeToString,
+            maintenance__event__pb2.MaintenanceEventAttachmentResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListMaintenanceEventAttachments(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/firebird.api.v1.MaintenanceEventService/ListMaintenanceEventAttachments',
+            maintenance__event__pb2.ListMaintenanceEventAttachmentsRequest.SerializeToString,
+            maintenance__event__pb2.ListMaintenanceEventAttachmentsResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetMaintenanceEventAttachment(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/firebird.api.v1.MaintenanceEventService/GetMaintenanceEventAttachment',
+            maintenance__event__pb2.GetMaintenanceEventAttachmentRequest.SerializeToString,
+            maintenance__event__pb2.GetMaintenanceEventAttachmentResponse.FromString,
             options,
             channel_credentials,
             insecure,

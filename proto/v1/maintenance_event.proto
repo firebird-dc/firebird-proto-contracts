@@ -155,6 +155,121 @@ service MaintenanceEventService {
       }
     };
   }
+
+  // StartMaintenanceEventAttachmentUpload declares a file (a gzip log bundle)
+  // to attach to the caller's own tenant-created, non-cleared event and opens
+  // a multipart upload session. Upload the parts over plain HTTP
+  // (PUT /api/v1/maintenance-events/{event_id}/attachments/{attachment_id}/parts/{part_number},
+  // raw binary body), then call CompleteMaintenanceEventAttachmentUpload. An
+  // attachment never changes status or acknowledgement. Supports the
+  // Idempotency-Key header.
+  rpc StartMaintenanceEventAttachmentUpload(StartMaintenanceEventAttachmentUploadRequest) returns (StartMaintenanceEventAttachmentUploadResponse) {
+    option (google.api.http) = { post: "/maintenance-events/{event_id}/attachments" body: "*" };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Start an attachment upload on a tenant-reported maintenance event"
+      description: "Declares one file to attach to the caller's own tenant-created, non-cleared maintenance event. Only `application/gzip` with a `.gz` or `.tgz` filename is accepted, up to 256 MiB, at most 20 stored or in-progress attachments per event.\n\nUpload flow:\n1) Start — this call. Returns the attachment (state PENDING), `part_size_bytes`, `part_count` and `expires_at`.\n2) Upload parts — `PUT /api/v1/maintenance-events/{event_id}/attachments/{attachment_id}/parts/{part_number}` with the raw bytes of each part (1..part_count). Every part except the last must be exactly `part_size_bytes`.\n3) Complete — `POST .../attachments/{attachment_id}/complete`. The server checks the total size, the SHA-256 digest and the gzip header, then stores the file (state COMPLETED). The event's `updated_at` changes so `updated_since` polling sees the new file.\n4) Abort — `DELETE .../attachments/{attachment_id}` discards a PENDING upload. A completed attachment cannot be deleted by the tenant.\n\nA PENDING upload that is not completed before `expires_at` expires and its parts are discarded. Download a completed file with `GET .../attachments/{attachment_id}/content`."
+      tags: "Breakfix"
+      parameters: {
+        headers: {
+          name: "Idempotency-Key"
+          description: "Optional client-generated key (max 255 bytes) deduplicating retries of this write"
+          type: STRING
+        }
+      }
+      security: { security_requirement: { key: "BearerAuth"; value: {}; } }
+      responses: {
+        key: "200";
+        value: {
+          description: "OK"
+          schema: {
+            json_schema: { ref: ".firebird.api.v1.StartMaintenanceEventAttachmentUploadResponse" }
+          }
+        };
+      }
+    };
+  }
+
+  // CompleteMaintenanceEventAttachmentUpload finalizes a PENDING upload: the
+  // parts must be contiguous (1..N), the total size must equal size_bytes, the
+  // stored bytes must hash to the declared sha256 and start with the gzip
+  // header. A mismatch fails the attachment (state FAILED) and discards the
+  // bytes. Completing an already COMPLETED attachment returns it unchanged.
+  rpc CompleteMaintenanceEventAttachmentUpload(CompleteMaintenanceEventAttachmentUploadRequest) returns (MaintenanceEventAttachmentResponse) {
+    option (google.api.http) = { post: "/maintenance-events/{event_id}/attachments/{attachment_id}/complete" body: "*" };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Complete an attachment upload"
+      tags: "Breakfix"
+      security: { security_requirement: { key: "BearerAuth"; value: {}; } }
+      responses: {
+        key: "200";
+        value: {
+          description: "OK"
+          schema: {
+            json_schema: { ref: ".firebird.api.v1.MaintenanceEventAttachmentResponse" }
+          }
+        };
+      }
+    };
+  }
+
+  // AbortMaintenanceEventAttachmentUpload discards a PENDING upload and its
+  // parts. Aborting an already ABORTED, EXPIRED or FAILED attachment returns it
+  // unchanged; a COMPLETED attachment cannot be deleted by the tenant.
+  rpc AbortMaintenanceEventAttachmentUpload(AbortMaintenanceEventAttachmentUploadRequest) returns (MaintenanceEventAttachmentResponse) {
+    option (google.api.http) = { delete: "/maintenance-events/{event_id}/attachments/{attachment_id}" };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Abort a pending attachment upload"
+      tags: "Breakfix"
+      security: { security_requirement: { key: "BearerAuth"; value: {}; } }
+      responses: {
+        key: "200";
+        value: {
+          description: "OK"
+          schema: {
+            json_schema: { ref: ".firebird.api.v1.MaintenanceEventAttachmentResponse" }
+          }
+        };
+      }
+    };
+  }
+
+  rpc ListMaintenanceEventAttachments(ListMaintenanceEventAttachmentsRequest) returns (ListMaintenanceEventAttachmentsResponse) {
+    option (google.api.http) = { get: "/maintenance-events/{event_id}/attachments" };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "List the attachments of a maintenance event"
+      tags: "Breakfix"
+      security: { security_requirement: { key: "BearerAuth"; value: {}; } }
+      responses: {
+        key: "200";
+        value: {
+          description: "OK"
+          schema: {
+            json_schema: { ref: ".firebird.api.v1.ListMaintenanceEventAttachmentsResponse" }
+          }
+        };
+      }
+    };
+  }
+
+  // GetMaintenanceEventAttachment returns the attachment metadata; while the
+  // upload is PENDING it also lists the parts received so far (for resume).
+  rpc GetMaintenanceEventAttachment(GetMaintenanceEventAttachmentRequest) returns (GetMaintenanceEventAttachmentResponse) {
+    option (google.api.http) = { get: "/maintenance-events/{event_id}/attachments/{attachment_id}" };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Get maintenance event attachment metadata"
+      tags: "Breakfix"
+      security: { security_requirement: { key: "BearerAuth"; value: {}; } }
+      responses: {
+        key: "200";
+        value: {
+          description: "OK"
+          schema: {
+            json_schema: { ref: ".firebird.api.v1.GetMaintenanceEventAttachmentResponse" }
+          }
+        };
+      }
+    };
+  }
 }
 
 message MaintenanceEventCreatedByEnum{
@@ -416,4 +531,108 @@ message MaintenanceEventResponse {
     json_schema: { required: ["event"] }
   };
   MaintenanceEvent event = 1;
+}
+
+// Nested to avoid value collisions with the other maintenance-event enums.
+message MaintenanceEventAttachmentStateEnum {
+  enum MaintenanceEventAttachmentState {
+    UNSPECIFIED = 0;
+    // Upload session open; parts may be uploaded until expires_at.
+    PENDING = 1;
+    // Verified and stored; downloadable.
+    COMPLETED = 2;
+    // Discarded by the uploader before completion.
+    ABORTED = 3;
+    // Not completed before expires_at; parts discarded.
+    EXPIRED = 4;
+    // Completion verification failed (size, digest or gzip header); bytes discarded.
+    FAILED = 5;
+    // Removed by retention after the event was cleared.
+    DELETED = 6;
+  }
+}
+
+message MaintenanceEventAttachment {
+  option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_schema) = {
+    json_schema: { required: ["id", "event_id", "filename", "content_type", "size_bytes", "sha256", "state", "uploader", "created_at", "expires_at"] }
+  };
+  string id = 1 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Attachment resource ID (format: maintenance-event-attachment.ULID)"}];
+  string event_id = 2 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Parent maintenance event resource ID"}];
+  string filename = 3 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Sanitized file name (ends in .gz or .tgz)"}];
+  string content_type = 4 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Media type; always application/gzip"}];
+  int64 size_bytes = 5 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Declared file size in bytes (max 268435456)", type: INTEGER, format: "int64"}];
+  string sha256 = 6 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Declared SHA-256 of the file, lowercase hex; verified on completion"}];
+  MaintenanceEventAttachmentStateEnum.MaintenanceEventAttachmentState state = 7;
+  MaintenanceEventCommentAuthor uploader = 8 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Who uploaded the file; assigned by the server"}];
+  google.protobuf.Timestamp created_at = 9;
+  google.protobuf.Timestamp expires_at = 10 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Deadline for completing a PENDING upload"}];
+  google.protobuf.Timestamp completed_at = 11 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "When the upload was verified and stored; unset unless COMPLETED or DELETED"}];
+  optional string failure_reason = 12 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Why completion failed; set only when FAILED"}];
+}
+
+message MaintenanceEventAttachmentPart {
+  int32 part_number = 1 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Part number (1-based)"}];
+  int64 size_bytes = 2 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Size of this part in bytes", type: INTEGER, format: "int64"}];
+}
+
+message StartMaintenanceEventAttachmentUploadRequest {
+  option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_schema) = {
+    json_schema: { required: ["event_id", "filename", "content_type", "size_bytes", "sha256"] }
+  };
+  string event_id = 1 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Maintenance event resource ID (format: maintenance-event.ULID)"}];
+  string filename = 2 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "File name ending in .gz or .tgz (max 255 bytes); path components are stripped"}];
+  string content_type = 3 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Must be application/gzip"}];
+  int64 size_bytes = 4 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Exact file size in bytes (1..268435456)", type: INTEGER, format: "int64"}];
+  string sha256 = 5 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "SHA-256 of the whole file, 64 hex characters"}];
+}
+
+message StartMaintenanceEventAttachmentUploadResponse {
+  option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_schema) = {
+    json_schema: { required: ["attachment", "part_size_bytes", "part_count", "expires_at"] }
+  };
+  MaintenanceEventAttachment attachment = 1 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "The created (or idempotently replayed) attachment"}];
+  int64 part_size_bytes = 2 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Size of every part except the last", type: INTEGER, format: "int64"}];
+  int32 part_count = 3 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Number of parts to upload (part numbers 1..part_count)"}];
+  google.protobuf.Timestamp expires_at = 4 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Deadline for completing the upload"}];
+}
+
+message CompleteMaintenanceEventAttachmentUploadRequest {
+  string event_id = 1 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Maintenance event resource ID (format: maintenance-event.ULID)"}];
+  string attachment_id = 2 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Attachment resource ID (format: maintenance-event-attachment.ULID)"}];
+}
+
+message AbortMaintenanceEventAttachmentUploadRequest {
+  string event_id = 1 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Maintenance event resource ID (format: maintenance-event.ULID)"}];
+  string attachment_id = 2 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Attachment resource ID (format: maintenance-event-attachment.ULID)"}];
+}
+
+message MaintenanceEventAttachmentResponse {
+  option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_schema) = {
+    json_schema: { required: ["attachment"] }
+  };
+  MaintenanceEventAttachment attachment = 1;
+}
+
+message ListMaintenanceEventAttachmentsRequest {
+  string event_id = 1 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Maintenance event resource ID (format: maintenance-event.ULID)"}];
+  optional int32 page_size = 2 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Page size (default 50, max 200)"}];
+  optional string page_token = 3 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Page token from a previous response"}];
+}
+
+message ListMaintenanceEventAttachmentsResponse {
+  repeated MaintenanceEventAttachment items = 1 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Attachments in upload order (oldest first)"}];
+  string next_page_token = 2 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Token for the next page; empty when there are no more results"}];
+}
+
+message GetMaintenanceEventAttachmentRequest {
+  string event_id = 1 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Maintenance event resource ID (format: maintenance-event.ULID)"}];
+  string attachment_id = 2 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Attachment resource ID (format: maintenance-event-attachment.ULID)"}];
+}
+
+message GetMaintenanceEventAttachmentResponse {
+  option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_schema) = {
+    json_schema: { required: ["attachment"] }
+  };
+  MaintenanceEventAttachment attachment = 1;
+  repeated MaintenanceEventAttachmentPart uploaded_parts = 2 [(grpc.gateway.protoc_gen_openapiv2.options.openapiv2_field) = {description: "Parts received so far; listed only while the attachment is PENDING"}];
 }
