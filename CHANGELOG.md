@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: next major version
+## 1.0.0 (2026-12-29)
 
 Breaking: the windowed-consent mode of maintenance events is removed. It
 was never enabled in production, so no server ever sent these fields with a
@@ -39,6 +39,14 @@ Fields (numbers and names are now `reserved` and will never be reused):
   - `auth_revision` (43)
   - `auto_bypass_cancelled_for_version` (44)
   - `consent_revision` (45)
+
+### Added
+
+Maintenance event attachments on `MaintenanceEventService`:
+`StartMaintenanceEventAttachmentUpload`,
+`CompleteMaintenanceEventAttachmentUpload`,
+`AbortMaintenanceEventAttachmentUpload`, `ListMaintenanceEventAttachments`
+and `GetMaintenanceEventAttachment`, with their messages.
 
 ### Compatibility
 
