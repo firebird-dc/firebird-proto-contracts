@@ -577,7 +577,7 @@ func (x MaintenanceEventAttachmentStateEnum_MaintenanceEventAttachmentState) Num
 
 // Deprecated: Use MaintenanceEventAttachmentStateEnum_MaintenanceEventAttachmentState.Descriptor instead.
 func (MaintenanceEventAttachmentStateEnum_MaintenanceEventAttachmentState) EnumDescriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{25, 0}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{23, 0}
 }
 
 type MaintenanceEventCreatedByEnum struct {
@@ -1128,28 +1128,8 @@ type MaintenanceEvent struct {
 	BypassedAt    *timestamppb.Timestamp                                  `protobuf:"bytes,21,opt,name=bypassed_at,json=bypassedAt,proto3" json:"bypassed_at,omitempty"`
 	BypassedBy    *string                                                 `protobuf:"bytes,22,opt,name=bypassed_by,json=bypassedBy,proto3,oneof" json:"bypassed_by,omitempty"`
 	TicketUrl     *string                                                 `protobuf:"bytes,23,opt,name=ticket_url,json=ticketUrl,proto3,oneof" json:"ticket_url,omitempty"`
-	// Maintenance window and version-bound consent. An event with no window is
-	// a notice: nothing is scheduled and no acknowledgement deadline runs. When
-	// a window is set or moved, window_version increases and the
-	// acknowledgement returns to PENDING (updated_at changes).
-	WindowStartAt                 *timestamppb.Timestamp   `protobuf:"bytes,30,opt,name=window_start_at,json=windowStartAt,proto3" json:"window_start_at,omitempty"`
-	WindowEndAt                   *timestamppb.Timestamp   `protobuf:"bytes,31,opt,name=window_end_at,json=windowEndAt,proto3" json:"window_end_at,omitempty"`
-	WindowVersion                 int32                    `protobuf:"varint,32,opt,name=window_version,json=windowVersion,proto3" json:"window_version,omitempty"`
-	WorkScopeDigest               *string                  `protobuf:"bytes,33,opt,name=work_scope_digest,json=workScopeDigest,proto3,oneof" json:"work_scope_digest,omitempty"`
-	AckRequestedAt                *timestamppb.Timestamp   `protobuf:"bytes,34,opt,name=ack_requested_at,json=ackRequestedAt,proto3" json:"ack_requested_at,omitempty"`
-	AckWindowVersion              *int32                   `protobuf:"varint,35,opt,name=ack_window_version,json=ackWindowVersion,proto3,oneof" json:"ack_window_version,omitempty"`
-	ConsentSource                 *string                  `protobuf:"bytes,36,opt,name=consent_source,json=consentSource,proto3,oneof" json:"consent_source,omitempty"`
-	ConsentIdentity               *string                  `protobuf:"bytes,37,opt,name=consent_identity,json=consentIdentity,proto3,oneof" json:"consent_identity,omitempty"`
-	ConsentDecision               *string                  `protobuf:"bytes,38,opt,name=consent_decision,json=consentDecision,proto3,oneof" json:"consent_decision,omitempty"`
-	WorkStartedAt                 *timestamppb.Timestamp   `protobuf:"bytes,39,opt,name=work_started_at,json=workStartedAt,proto3" json:"work_started_at,omitempty"`
-	WorkGrantId                   *string                  `protobuf:"bytes,40,opt,name=work_grant_id,json=workGrantId,proto3,oneof" json:"work_grant_id,omitempty"`
-	WorkGrantState                *string                  `protobuf:"bytes,41,opt,name=work_grant_state,json=workGrantState,proto3,oneof" json:"work_grant_state,omitempty"`
-	WorkPeriods                   []*MaintenanceWorkPeriod `protobuf:"bytes,42,rep,name=work_periods,json=workPeriods,proto3" json:"work_periods,omitempty"`
-	AuthRevision                  int64                    `protobuf:"varint,43,opt,name=auth_revision,json=authRevision,proto3" json:"auth_revision,omitempty"`
-	AutoBypassCancelledForVersion *int32                   `protobuf:"varint,44,opt,name=auto_bypass_cancelled_for_version,json=autoBypassCancelledForVersion,proto3,oneof" json:"auto_bypass_cancelled_for_version,omitempty"`
-	ConsentRevision               int64                    `protobuf:"varint,45,opt,name=consent_revision,json=consentRevision,proto3" json:"consent_revision,omitempty"`
-	unknownFields                 protoimpl.UnknownFields
-	sizeCache                     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *MaintenanceEvent) Reset() {
@@ -1343,186 +1323,6 @@ func (x *MaintenanceEvent) GetTicketUrl() string {
 	return ""
 }
 
-func (x *MaintenanceEvent) GetWindowStartAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.WindowStartAt
-	}
-	return nil
-}
-
-func (x *MaintenanceEvent) GetWindowEndAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.WindowEndAt
-	}
-	return nil
-}
-
-func (x *MaintenanceEvent) GetWindowVersion() int32 {
-	if x != nil {
-		return x.WindowVersion
-	}
-	return 0
-}
-
-func (x *MaintenanceEvent) GetWorkScopeDigest() string {
-	if x != nil && x.WorkScopeDigest != nil {
-		return *x.WorkScopeDigest
-	}
-	return ""
-}
-
-func (x *MaintenanceEvent) GetAckRequestedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.AckRequestedAt
-	}
-	return nil
-}
-
-func (x *MaintenanceEvent) GetAckWindowVersion() int32 {
-	if x != nil && x.AckWindowVersion != nil {
-		return *x.AckWindowVersion
-	}
-	return 0
-}
-
-func (x *MaintenanceEvent) GetConsentSource() string {
-	if x != nil && x.ConsentSource != nil {
-		return *x.ConsentSource
-	}
-	return ""
-}
-
-func (x *MaintenanceEvent) GetConsentIdentity() string {
-	if x != nil && x.ConsentIdentity != nil {
-		return *x.ConsentIdentity
-	}
-	return ""
-}
-
-func (x *MaintenanceEvent) GetConsentDecision() string {
-	if x != nil && x.ConsentDecision != nil {
-		return *x.ConsentDecision
-	}
-	return ""
-}
-
-func (x *MaintenanceEvent) GetWorkStartedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.WorkStartedAt
-	}
-	return nil
-}
-
-func (x *MaintenanceEvent) GetWorkGrantId() string {
-	if x != nil && x.WorkGrantId != nil {
-		return *x.WorkGrantId
-	}
-	return ""
-}
-
-func (x *MaintenanceEvent) GetWorkGrantState() string {
-	if x != nil && x.WorkGrantState != nil {
-		return *x.WorkGrantState
-	}
-	return ""
-}
-
-func (x *MaintenanceEvent) GetWorkPeriods() []*MaintenanceWorkPeriod {
-	if x != nil {
-		return x.WorkPeriods
-	}
-	return nil
-}
-
-func (x *MaintenanceEvent) GetAuthRevision() int64 {
-	if x != nil {
-		return x.AuthRevision
-	}
-	return 0
-}
-
-func (x *MaintenanceEvent) GetAutoBypassCancelledForVersion() int32 {
-	if x != nil && x.AutoBypassCancelledForVersion != nil {
-		return *x.AutoBypassCancelledForVersion
-	}
-	return 0
-}
-
-func (x *MaintenanceEvent) GetConsentRevision() int64 {
-	if x != nil {
-		return x.ConsentRevision
-	}
-	return 0
-}
-
-type MaintenanceWorkPeriod struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	StartedAt     *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`
-	EndedAt       *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=ended_at,json=endedAt,proto3" json:"ended_at,omitempty"`
-	Outcome       string                 `protobuf:"bytes,3,opt,name=outcome,proto3" json:"outcome,omitempty"`
-	GrantId       string                 `protobuf:"bytes,4,opt,name=grant_id,json=grantId,proto3" json:"grant_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *MaintenanceWorkPeriod) Reset() {
-	*x = MaintenanceWorkPeriod{}
-	mi := &file_maintenance_event_proto_msgTypes[13]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *MaintenanceWorkPeriod) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*MaintenanceWorkPeriod) ProtoMessage() {}
-
-func (x *MaintenanceWorkPeriod) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[13]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use MaintenanceWorkPeriod.ProtoReflect.Descriptor instead.
-func (*MaintenanceWorkPeriod) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{13}
-}
-
-func (x *MaintenanceWorkPeriod) GetStartedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.StartedAt
-	}
-	return nil
-}
-
-func (x *MaintenanceWorkPeriod) GetEndedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.EndedAt
-	}
-	return nil
-}
-
-func (x *MaintenanceWorkPeriod) GetOutcome() string {
-	if x != nil {
-		return x.Outcome
-	}
-	return ""
-}
-
-func (x *MaintenanceWorkPeriod) GetGrantId() string {
-	if x != nil {
-		return x.GrantId
-	}
-	return ""
-}
-
 type ListMaintenanceEventsRequest struct {
 	state         protoimpl.MessageState                                                 `protogen:"open.v1"`
 	PageSize      *int32                                                                 `protobuf:"varint,1,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
@@ -1536,7 +1336,7 @@ type ListMaintenanceEventsRequest struct {
 
 func (x *ListMaintenanceEventsRequest) Reset() {
 	*x = ListMaintenanceEventsRequest{}
-	mi := &file_maintenance_event_proto_msgTypes[14]
+	mi := &file_maintenance_event_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1548,7 +1348,7 @@ func (x *ListMaintenanceEventsRequest) String() string {
 func (*ListMaintenanceEventsRequest) ProtoMessage() {}
 
 func (x *ListMaintenanceEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[14]
+	mi := &file_maintenance_event_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1561,7 +1361,7 @@ func (x *ListMaintenanceEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMaintenanceEventsRequest.ProtoReflect.Descriptor instead.
 func (*ListMaintenanceEventsRequest) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{14}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ListMaintenanceEventsRequest) GetPageSize() int32 {
@@ -1610,7 +1410,7 @@ type ListMaintenanceEventsResponse struct {
 
 func (x *ListMaintenanceEventsResponse) Reset() {
 	*x = ListMaintenanceEventsResponse{}
-	mi := &file_maintenance_event_proto_msgTypes[15]
+	mi := &file_maintenance_event_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1622,7 +1422,7 @@ func (x *ListMaintenanceEventsResponse) String() string {
 func (*ListMaintenanceEventsResponse) ProtoMessage() {}
 
 func (x *ListMaintenanceEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[15]
+	mi := &file_maintenance_event_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1635,7 +1435,7 @@ func (x *ListMaintenanceEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMaintenanceEventsResponse.ProtoReflect.Descriptor instead.
 func (*ListMaintenanceEventsResponse) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{15}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ListMaintenanceEventsResponse) GetItems() []*MaintenanceEvent {
@@ -1670,7 +1470,7 @@ type GetMaintenanceEventRequest struct {
 
 func (x *GetMaintenanceEventRequest) Reset() {
 	*x = GetMaintenanceEventRequest{}
-	mi := &file_maintenance_event_proto_msgTypes[16]
+	mi := &file_maintenance_event_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1682,7 +1482,7 @@ func (x *GetMaintenanceEventRequest) String() string {
 func (*GetMaintenanceEventRequest) ProtoMessage() {}
 
 func (x *GetMaintenanceEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[16]
+	mi := &file_maintenance_event_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1695,7 +1495,7 @@ func (x *GetMaintenanceEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMaintenanceEventRequest.ProtoReflect.Descriptor instead.
 func (*GetMaintenanceEventRequest) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{16}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *GetMaintenanceEventRequest) GetEventId() string {
@@ -1729,7 +1529,7 @@ type GetMaintenanceEventResponse struct {
 
 func (x *GetMaintenanceEventResponse) Reset() {
 	*x = GetMaintenanceEventResponse{}
-	mi := &file_maintenance_event_proto_msgTypes[17]
+	mi := &file_maintenance_event_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1741,7 +1541,7 @@ func (x *GetMaintenanceEventResponse) String() string {
 func (*GetMaintenanceEventResponse) ProtoMessage() {}
 
 func (x *GetMaintenanceEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[17]
+	mi := &file_maintenance_event_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1754,7 +1554,7 @@ func (x *GetMaintenanceEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMaintenanceEventResponse.ProtoReflect.Descriptor instead.
 func (*GetMaintenanceEventResponse) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{17}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *GetMaintenanceEventResponse) GetEvent() *MaintenanceEvent {
@@ -1781,7 +1581,7 @@ type AddMaintenanceEventCommentRequest struct {
 
 func (x *AddMaintenanceEventCommentRequest) Reset() {
 	*x = AddMaintenanceEventCommentRequest{}
-	mi := &file_maintenance_event_proto_msgTypes[18]
+	mi := &file_maintenance_event_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1793,7 +1593,7 @@ func (x *AddMaintenanceEventCommentRequest) String() string {
 func (*AddMaintenanceEventCommentRequest) ProtoMessage() {}
 
 func (x *AddMaintenanceEventCommentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[18]
+	mi := &file_maintenance_event_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1806,7 +1606,7 @@ func (x *AddMaintenanceEventCommentRequest) ProtoReflect() protoreflect.Message 
 
 // Deprecated: Use AddMaintenanceEventCommentRequest.ProtoReflect.Descriptor instead.
 func (*AddMaintenanceEventCommentRequest) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{18}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *AddMaintenanceEventCommentRequest) GetEventId() string {
@@ -1833,7 +1633,7 @@ type MaintenanceEventCommentResponse struct {
 
 func (x *MaintenanceEventCommentResponse) Reset() {
 	*x = MaintenanceEventCommentResponse{}
-	mi := &file_maintenance_event_proto_msgTypes[19]
+	mi := &file_maintenance_event_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1845,7 +1645,7 @@ func (x *MaintenanceEventCommentResponse) String() string {
 func (*MaintenanceEventCommentResponse) ProtoMessage() {}
 
 func (x *MaintenanceEventCommentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[19]
+	mi := &file_maintenance_event_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1858,7 +1658,7 @@ func (x *MaintenanceEventCommentResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MaintenanceEventCommentResponse.ProtoReflect.Descriptor instead.
 func (*MaintenanceEventCommentResponse) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{19}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *MaintenanceEventCommentResponse) GetEvent() *MaintenanceEvent {
@@ -1887,7 +1687,7 @@ type CreateMaintenanceEventForInstanceRequest struct {
 
 func (x *CreateMaintenanceEventForInstanceRequest) Reset() {
 	*x = CreateMaintenanceEventForInstanceRequest{}
-	mi := &file_maintenance_event_proto_msgTypes[20]
+	mi := &file_maintenance_event_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1899,7 +1699,7 @@ func (x *CreateMaintenanceEventForInstanceRequest) String() string {
 func (*CreateMaintenanceEventForInstanceRequest) ProtoMessage() {}
 
 func (x *CreateMaintenanceEventForInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[20]
+	mi := &file_maintenance_event_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1912,7 +1712,7 @@ func (x *CreateMaintenanceEventForInstanceRequest) ProtoReflect() protoreflect.M
 
 // Deprecated: Use CreateMaintenanceEventForInstanceRequest.ProtoReflect.Descriptor instead.
 func (*CreateMaintenanceEventForInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{20}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *CreateMaintenanceEventForInstanceRequest) GetBmId() string {
@@ -1946,14 +1746,13 @@ func (x *CreateMaintenanceEventForInstanceRequest) GetComment() string {
 type AckMaintenanceEventRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	EventId       string                 `protobuf:"bytes,1,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
-	WindowVersion *int32                 `protobuf:"varint,2,opt,name=window_version,json=windowVersion,proto3,oneof" json:"window_version,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *AckMaintenanceEventRequest) Reset() {
 	*x = AckMaintenanceEventRequest{}
-	mi := &file_maintenance_event_proto_msgTypes[21]
+	mi := &file_maintenance_event_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1965,7 +1764,7 @@ func (x *AckMaintenanceEventRequest) String() string {
 func (*AckMaintenanceEventRequest) ProtoMessage() {}
 
 func (x *AckMaintenanceEventRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[21]
+	mi := &file_maintenance_event_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1978,7 +1777,7 @@ func (x *AckMaintenanceEventRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AckMaintenanceEventRequest.ProtoReflect.Descriptor instead.
 func (*AckMaintenanceEventRequest) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{21}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *AckMaintenanceEventRequest) GetEventId() string {
@@ -1988,69 +1787,6 @@ func (x *AckMaintenanceEventRequest) GetEventId() string {
 	return ""
 }
 
-func (x *AckMaintenanceEventRequest) GetWindowVersion() int32 {
-	if x != nil && x.WindowVersion != nil {
-		return *x.WindowVersion
-	}
-	return 0
-}
-
-type WithdrawMaintenanceEventAckRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	EventId       string                 `protobuf:"bytes,1,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
-	WindowVersion int32                  `protobuf:"varint,2,opt,name=window_version,json=windowVersion,proto3" json:"window_version,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *WithdrawMaintenanceEventAckRequest) Reset() {
-	*x = WithdrawMaintenanceEventAckRequest{}
-	mi := &file_maintenance_event_proto_msgTypes[22]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *WithdrawMaintenanceEventAckRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*WithdrawMaintenanceEventAckRequest) ProtoMessage() {}
-
-func (x *WithdrawMaintenanceEventAckRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[22]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use WithdrawMaintenanceEventAckRequest.ProtoReflect.Descriptor instead.
-func (*WithdrawMaintenanceEventAckRequest) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{22}
-}
-
-func (x *WithdrawMaintenanceEventAckRequest) GetEventId() string {
-	if x != nil {
-		return x.EventId
-	}
-	return ""
-}
-
-func (x *WithdrawMaintenanceEventAckRequest) GetWindowVersion() int32 {
-	if x != nil {
-		return x.WindowVersion
-	}
-	return 0
-}
-
-// Acknowledges the PENDING events of one BM. With windowed consent enabled
-// only notices (events without a maintenance window) are acknowledged in
-// bulk; windowed events must be acknowledged individually with their
-// window_version.
 type AckMaintenanceEventsForInstanceRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	BmId          string                 `protobuf:"bytes,1,opt,name=bm_id,json=bmId,proto3" json:"bm_id,omitempty"`
@@ -2060,7 +1796,7 @@ type AckMaintenanceEventsForInstanceRequest struct {
 
 func (x *AckMaintenanceEventsForInstanceRequest) Reset() {
 	*x = AckMaintenanceEventsForInstanceRequest{}
-	mi := &file_maintenance_event_proto_msgTypes[23]
+	mi := &file_maintenance_event_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2072,7 +1808,7 @@ func (x *AckMaintenanceEventsForInstanceRequest) String() string {
 func (*AckMaintenanceEventsForInstanceRequest) ProtoMessage() {}
 
 func (x *AckMaintenanceEventsForInstanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[23]
+	mi := &file_maintenance_event_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2085,7 +1821,7 @@ func (x *AckMaintenanceEventsForInstanceRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use AckMaintenanceEventsForInstanceRequest.ProtoReflect.Descriptor instead.
 func (*AckMaintenanceEventsForInstanceRequest) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{23}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *AckMaintenanceEventsForInstanceRequest) GetBmId() string {
@@ -2104,7 +1840,7 @@ type MaintenanceEventResponse struct {
 
 func (x *MaintenanceEventResponse) Reset() {
 	*x = MaintenanceEventResponse{}
-	mi := &file_maintenance_event_proto_msgTypes[24]
+	mi := &file_maintenance_event_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2116,7 +1852,7 @@ func (x *MaintenanceEventResponse) String() string {
 func (*MaintenanceEventResponse) ProtoMessage() {}
 
 func (x *MaintenanceEventResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[24]
+	mi := &file_maintenance_event_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2129,7 +1865,7 @@ func (x *MaintenanceEventResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MaintenanceEventResponse.ProtoReflect.Descriptor instead.
 func (*MaintenanceEventResponse) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{24}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *MaintenanceEventResponse) GetEvent() *MaintenanceEvent {
@@ -2148,7 +1884,7 @@ type MaintenanceEventAttachmentStateEnum struct {
 
 func (x *MaintenanceEventAttachmentStateEnum) Reset() {
 	*x = MaintenanceEventAttachmentStateEnum{}
-	mi := &file_maintenance_event_proto_msgTypes[25]
+	mi := &file_maintenance_event_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2160,7 +1896,7 @@ func (x *MaintenanceEventAttachmentStateEnum) String() string {
 func (*MaintenanceEventAttachmentStateEnum) ProtoMessage() {}
 
 func (x *MaintenanceEventAttachmentStateEnum) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[25]
+	mi := &file_maintenance_event_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2173,7 +1909,7 @@ func (x *MaintenanceEventAttachmentStateEnum) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use MaintenanceEventAttachmentStateEnum.ProtoReflect.Descriptor instead.
 func (*MaintenanceEventAttachmentStateEnum) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{25}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{23}
 }
 
 type MaintenanceEventAttachment struct {
@@ -2196,7 +1932,7 @@ type MaintenanceEventAttachment struct {
 
 func (x *MaintenanceEventAttachment) Reset() {
 	*x = MaintenanceEventAttachment{}
-	mi := &file_maintenance_event_proto_msgTypes[26]
+	mi := &file_maintenance_event_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2208,7 +1944,7 @@ func (x *MaintenanceEventAttachment) String() string {
 func (*MaintenanceEventAttachment) ProtoMessage() {}
 
 func (x *MaintenanceEventAttachment) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[26]
+	mi := &file_maintenance_event_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2221,7 +1957,7 @@ func (x *MaintenanceEventAttachment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MaintenanceEventAttachment.ProtoReflect.Descriptor instead.
 func (*MaintenanceEventAttachment) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{26}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *MaintenanceEventAttachment) GetId() string {
@@ -2318,7 +2054,7 @@ type MaintenanceEventAttachmentPart struct {
 
 func (x *MaintenanceEventAttachmentPart) Reset() {
 	*x = MaintenanceEventAttachmentPart{}
-	mi := &file_maintenance_event_proto_msgTypes[27]
+	mi := &file_maintenance_event_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2330,7 +2066,7 @@ func (x *MaintenanceEventAttachmentPart) String() string {
 func (*MaintenanceEventAttachmentPart) ProtoMessage() {}
 
 func (x *MaintenanceEventAttachmentPart) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[27]
+	mi := &file_maintenance_event_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2343,7 +2079,7 @@ func (x *MaintenanceEventAttachmentPart) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MaintenanceEventAttachmentPart.ProtoReflect.Descriptor instead.
 func (*MaintenanceEventAttachmentPart) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{27}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *MaintenanceEventAttachmentPart) GetPartNumber() int32 {
@@ -2373,7 +2109,7 @@ type StartMaintenanceEventAttachmentUploadRequest struct {
 
 func (x *StartMaintenanceEventAttachmentUploadRequest) Reset() {
 	*x = StartMaintenanceEventAttachmentUploadRequest{}
-	mi := &file_maintenance_event_proto_msgTypes[28]
+	mi := &file_maintenance_event_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2385,7 +2121,7 @@ func (x *StartMaintenanceEventAttachmentUploadRequest) String() string {
 func (*StartMaintenanceEventAttachmentUploadRequest) ProtoMessage() {}
 
 func (x *StartMaintenanceEventAttachmentUploadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[28]
+	mi := &file_maintenance_event_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2398,7 +2134,7 @@ func (x *StartMaintenanceEventAttachmentUploadRequest) ProtoReflect() protorefle
 
 // Deprecated: Use StartMaintenanceEventAttachmentUploadRequest.ProtoReflect.Descriptor instead.
 func (*StartMaintenanceEventAttachmentUploadRequest) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{28}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *StartMaintenanceEventAttachmentUploadRequest) GetEventId() string {
@@ -2448,7 +2184,7 @@ type StartMaintenanceEventAttachmentUploadResponse struct {
 
 func (x *StartMaintenanceEventAttachmentUploadResponse) Reset() {
 	*x = StartMaintenanceEventAttachmentUploadResponse{}
-	mi := &file_maintenance_event_proto_msgTypes[29]
+	mi := &file_maintenance_event_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2460,7 +2196,7 @@ func (x *StartMaintenanceEventAttachmentUploadResponse) String() string {
 func (*StartMaintenanceEventAttachmentUploadResponse) ProtoMessage() {}
 
 func (x *StartMaintenanceEventAttachmentUploadResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[29]
+	mi := &file_maintenance_event_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2473,7 +2209,7 @@ func (x *StartMaintenanceEventAttachmentUploadResponse) ProtoReflect() protorefl
 
 // Deprecated: Use StartMaintenanceEventAttachmentUploadResponse.ProtoReflect.Descriptor instead.
 func (*StartMaintenanceEventAttachmentUploadResponse) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{29}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *StartMaintenanceEventAttachmentUploadResponse) GetAttachment() *MaintenanceEventAttachment {
@@ -2514,7 +2250,7 @@ type CompleteMaintenanceEventAttachmentUploadRequest struct {
 
 func (x *CompleteMaintenanceEventAttachmentUploadRequest) Reset() {
 	*x = CompleteMaintenanceEventAttachmentUploadRequest{}
-	mi := &file_maintenance_event_proto_msgTypes[30]
+	mi := &file_maintenance_event_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2526,7 +2262,7 @@ func (x *CompleteMaintenanceEventAttachmentUploadRequest) String() string {
 func (*CompleteMaintenanceEventAttachmentUploadRequest) ProtoMessage() {}
 
 func (x *CompleteMaintenanceEventAttachmentUploadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[30]
+	mi := &file_maintenance_event_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2539,7 +2275,7 @@ func (x *CompleteMaintenanceEventAttachmentUploadRequest) ProtoReflect() protore
 
 // Deprecated: Use CompleteMaintenanceEventAttachmentUploadRequest.ProtoReflect.Descriptor instead.
 func (*CompleteMaintenanceEventAttachmentUploadRequest) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{30}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *CompleteMaintenanceEventAttachmentUploadRequest) GetEventId() string {
@@ -2566,7 +2302,7 @@ type AbortMaintenanceEventAttachmentUploadRequest struct {
 
 func (x *AbortMaintenanceEventAttachmentUploadRequest) Reset() {
 	*x = AbortMaintenanceEventAttachmentUploadRequest{}
-	mi := &file_maintenance_event_proto_msgTypes[31]
+	mi := &file_maintenance_event_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2578,7 +2314,7 @@ func (x *AbortMaintenanceEventAttachmentUploadRequest) String() string {
 func (*AbortMaintenanceEventAttachmentUploadRequest) ProtoMessage() {}
 
 func (x *AbortMaintenanceEventAttachmentUploadRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[31]
+	mi := &file_maintenance_event_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2591,7 +2327,7 @@ func (x *AbortMaintenanceEventAttachmentUploadRequest) ProtoReflect() protorefle
 
 // Deprecated: Use AbortMaintenanceEventAttachmentUploadRequest.ProtoReflect.Descriptor instead.
 func (*AbortMaintenanceEventAttachmentUploadRequest) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{31}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *AbortMaintenanceEventAttachmentUploadRequest) GetEventId() string {
@@ -2617,7 +2353,7 @@ type MaintenanceEventAttachmentResponse struct {
 
 func (x *MaintenanceEventAttachmentResponse) Reset() {
 	*x = MaintenanceEventAttachmentResponse{}
-	mi := &file_maintenance_event_proto_msgTypes[32]
+	mi := &file_maintenance_event_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2629,7 +2365,7 @@ func (x *MaintenanceEventAttachmentResponse) String() string {
 func (*MaintenanceEventAttachmentResponse) ProtoMessage() {}
 
 func (x *MaintenanceEventAttachmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[32]
+	mi := &file_maintenance_event_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2642,7 +2378,7 @@ func (x *MaintenanceEventAttachmentResponse) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use MaintenanceEventAttachmentResponse.ProtoReflect.Descriptor instead.
 func (*MaintenanceEventAttachmentResponse) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{32}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *MaintenanceEventAttachmentResponse) GetAttachment() *MaintenanceEventAttachment {
@@ -2663,7 +2399,7 @@ type ListMaintenanceEventAttachmentsRequest struct {
 
 func (x *ListMaintenanceEventAttachmentsRequest) Reset() {
 	*x = ListMaintenanceEventAttachmentsRequest{}
-	mi := &file_maintenance_event_proto_msgTypes[33]
+	mi := &file_maintenance_event_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2675,7 +2411,7 @@ func (x *ListMaintenanceEventAttachmentsRequest) String() string {
 func (*ListMaintenanceEventAttachmentsRequest) ProtoMessage() {}
 
 func (x *ListMaintenanceEventAttachmentsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[33]
+	mi := &file_maintenance_event_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2688,7 +2424,7 @@ func (x *ListMaintenanceEventAttachmentsRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use ListMaintenanceEventAttachmentsRequest.ProtoReflect.Descriptor instead.
 func (*ListMaintenanceEventAttachmentsRequest) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{33}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ListMaintenanceEventAttachmentsRequest) GetEventId() string {
@@ -2722,7 +2458,7 @@ type ListMaintenanceEventAttachmentsResponse struct {
 
 func (x *ListMaintenanceEventAttachmentsResponse) Reset() {
 	*x = ListMaintenanceEventAttachmentsResponse{}
-	mi := &file_maintenance_event_proto_msgTypes[34]
+	mi := &file_maintenance_event_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2734,7 +2470,7 @@ func (x *ListMaintenanceEventAttachmentsResponse) String() string {
 func (*ListMaintenanceEventAttachmentsResponse) ProtoMessage() {}
 
 func (x *ListMaintenanceEventAttachmentsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[34]
+	mi := &file_maintenance_event_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2747,7 +2483,7 @@ func (x *ListMaintenanceEventAttachmentsResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use ListMaintenanceEventAttachmentsResponse.ProtoReflect.Descriptor instead.
 func (*ListMaintenanceEventAttachmentsResponse) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{34}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ListMaintenanceEventAttachmentsResponse) GetItems() []*MaintenanceEventAttachment {
@@ -2774,7 +2510,7 @@ type GetMaintenanceEventAttachmentRequest struct {
 
 func (x *GetMaintenanceEventAttachmentRequest) Reset() {
 	*x = GetMaintenanceEventAttachmentRequest{}
-	mi := &file_maintenance_event_proto_msgTypes[35]
+	mi := &file_maintenance_event_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2786,7 +2522,7 @@ func (x *GetMaintenanceEventAttachmentRequest) String() string {
 func (*GetMaintenanceEventAttachmentRequest) ProtoMessage() {}
 
 func (x *GetMaintenanceEventAttachmentRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[35]
+	mi := &file_maintenance_event_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2799,7 +2535,7 @@ func (x *GetMaintenanceEventAttachmentRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetMaintenanceEventAttachmentRequest.ProtoReflect.Descriptor instead.
 func (*GetMaintenanceEventAttachmentRequest) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{35}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *GetMaintenanceEventAttachmentRequest) GetEventId() string {
@@ -2826,7 +2562,7 @@ type GetMaintenanceEventAttachmentResponse struct {
 
 func (x *GetMaintenanceEventAttachmentResponse) Reset() {
 	*x = GetMaintenanceEventAttachmentResponse{}
-	mi := &file_maintenance_event_proto_msgTypes[36]
+	mi := &file_maintenance_event_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2838,7 +2574,7 @@ func (x *GetMaintenanceEventAttachmentResponse) String() string {
 func (*GetMaintenanceEventAttachmentResponse) ProtoMessage() {}
 
 func (x *GetMaintenanceEventAttachmentResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_maintenance_event_proto_msgTypes[36]
+	mi := &file_maintenance_event_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2851,7 +2587,7 @@ func (x *GetMaintenanceEventAttachmentResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use GetMaintenanceEventAttachmentResponse.ProtoReflect.Descriptor instead.
 func (*GetMaintenanceEventAttachmentResponse) Descriptor() ([]byte, []int) {
-	return file_maintenance_event_proto_rawDescGZIP(), []int{36}
+	return file_maintenance_event_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *GetMaintenanceEventAttachmentResponse) GetAttachment() *MaintenanceEventAttachment {
@@ -2955,7 +2691,7 @@ const file_maintenance_event_proto_rawDesc = "" +
 	"created_at\"\xa6\x02\n" +
 	"\x1cMaintenanceEventConversation\x12|\n" +
 	"\x05items\x18\x01 \x03(\v2(.firebird.api.v1.MaintenanceEventCommentB<\x92A927One page of conversation entries in chronological orderR\x05items\x12\x87\x01\n" +
-	"\x0fnext_page_token\x18\x02 \x01(\tB_\x92A\\2ZToken retrieving OLDER entries; empty when the page contains the start of the conversationR\rnextPageToken\"\x95)\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tB_\x92A\\2ZToken retrieving OLDER entries; empty when the page contains the start of the conversationR\rnextPageToken\"\xf2\x18\n" +
 	"\x10MaintenanceEvent\x12S\n" +
 	"\x02id\x18\x01 \x01(\tBC\x92A@2>Maintenance event resource ID (format: maintenance-event.ULID)R\x02id\x12J\n" +
 	"\ttenant_id\x18\x02 \x01(\tB-\x92A*2(Tenant resource ID (format: tenant.ULID)R\btenantId\x12I\n" +
@@ -2990,24 +2726,7 @@ const file_maintenance_event_proto_rawDesc = "" +
 	"\vbypassed_by\x18\x16 \x01(\tBh\x92Ae2cThe human operator who authorized the bypass (email or operator id); unset for deadline auto-bypassH\x06R\n" +
 	"bypassedBy\x88\x01\x01\x12\xc7\x01\n" +
 	"\n" +
-	"ticket_url\x18\x17 \x01(\tB\xa2\x01\x92A\x9e\x012\x9b\x01Tenant-trackable public URL of the operator ticket backing this event (https://<origin>/share/tickets/<token>); unset when the provider did not publish oneH\aR\tticketUrl\x88\x01\x01\x12\x85\x01\n" +
-	"\x0fwindow_start_at\x18\x1e \x01(\v2\x1a.google.protobuf.TimestampBA\x92A>2<Start of the requested maintenance window; unset on a noticeR\rwindowStartAt\x12\x8b\x01\n" +
-	"\rwindow_end_at\x18\x1f \x01(\v2\x1a.google.protobuf.TimestampBK\x92AH2FEnd (exclusive) of the requested maintenance window; unset on a noticeR\vwindowEndAt\x12\xd8\x01\n" +
-	"\x0ewindow_version\x18  \x01(\x05B\xb0\x01\x92A\xac\x012\xa9\x01Version of the maintenance window: 0 = no window was ever requested; increases on every window change and is never reset. Acknowledge a windowed event with this version.R\rwindowVersion\x12p\n" +
-	"\x11work_scope_digest\x18! \x01(\tB?\x92A<2:Opaque digest of the provider's work scope for this windowH\bR\x0fworkScopeDigest\x88\x01\x01\x12\x8c\x01\n" +
-	"\x10ack_requested_at\x18\" \x01(\v2\x1a.google.protobuf.TimestampBF\x92AC2AWhen the provider requested acknowledgement of the current windowR\x0eackRequestedAt\x12r\n" +
-	"\x12ack_window_version\x18# \x01(\x05B?\x92A<2:Window version the current ACKED/BYPASSED state applies toH\tR\x10ackWindowVersion\x88\x01\x01\x12\x9c\x01\n" +
-	"\x0econsent_source\x18$ \x01(\tBp\x92Am2kHow consent was recorded: TENANT_API, TENANT_BMAAS, OUT_OF_BAND, DEADLINE or EMERGENCY; unset while PENDINGH\n" +
-	"R\rconsentSource\x88\x01\x01\x12U\n" +
-	"\x10consent_identity\x18% \x01(\tB%\x92A\"2 Who gave or recorded the consentH\vR\x0fconsentIdentity\x88\x01\x01\x12h\n" +
-	"\x10consent_decision\x18& \x01(\tB8\x92A523ACCEPTED or DECLINED for the current window versionH\fR\x0fconsentDecision\x88\x01\x01\x12\x83\x01\n" +
-	"\x0fwork_started_at\x18' \x01(\v2\x1a.google.protobuf.TimestampB?\x92A<2:When provider work under the current or last grant startedR\rworkStartedAt\x12U\n" +
-	"\rwork_grant_id\x18( \x01(\tB,\x92A)2'Provider work grant covering this eventH\rR\vworkGrantId\x88\x01\x01\x12P\n" +
-	"\x10work_grant_state\x18) \x01(\tB!\x92A\x1e2\x1cprovisional, active or endedH\x0eR\x0eworkGrantState\x88\x01\x01\x12y\n" +
-	"\fwork_periods\x18* \x03(\v2&.firebird.api.v1.MaintenanceWorkPeriodB.\x92A+2)Ended provider work periods on this eventR\vworkPeriods\x12\x82\x01\n" +
-	"\rauth_revision\x18+ \x01(\x03B]\x92AZ2XIncreases on every consent, window, ownership or grant change; compare for equality onlyR\fauthRevision\x12\xc6\x01\n" +
-	"!auto_bypass_cancelled_for_version\x18, \x01(\x05Bw\x92At2rWindow version whose automatic proceed at the deadline was cancelled (withdrawal, decline or revoked auto-proceed)H\x0fR\x1dautoBypassCancelledForVersion\x88\x01\x01\x12\xd2\x01\n" +
-	"\x10consent_revision\x18- \x01(\x03B\xa6\x01\x92A\xa2\x012\x9f\x01Increases on every consent change (acknowledgement, withdrawal, decision, deadline proceed, emergency bypass, window set or cleared); compare for equality onlyR\x0fconsentRevision:A\x92A>\n" +
+	"ticket_url\x18\x17 \x01(\tB\xa2\x01\x92A\x9e\x012\x9b\x01Tenant-trackable public URL of the operator ticket backing this event (https://<origin>/share/tickets/<token>); unset when the provider did not publish oneH\aR\tticketUrl\x88\x01\x01:A\x92A>\n" +
 	"<\xd2\x01\x02id\xd2\x01\ttenant_id\xd2\x01\x05bm_id\xd2\x01\x06status\xd2\x01\n" +
 	"created_at\xd2\x01\n" +
 	"updated_atB\a\n" +
@@ -3019,21 +2738,7 @@ const file_maintenance_event_proto_rawDesc = "" +
 	"\f_reported_byB\x10\n" +
 	"\x0e_bypass_reasonB\x0e\n" +
 	"\f_bypassed_byB\r\n" +
-	"\v_ticket_urlB\x14\n" +
-	"\x12_work_scope_digestB\x15\n" +
-	"\x13_ack_window_versionB\x11\n" +
-	"\x0f_consent_sourceB\x13\n" +
-	"\x11_consent_identityB\x13\n" +
-	"\x11_consent_decisionB\x10\n" +
-	"\x0e_work_grant_idB\x13\n" +
-	"\x11_work_grant_stateB$\n" +
-	"\"_auto_bypass_cancelled_for_version\"\xe5\x01\n" +
-	"\x15MaintenanceWorkPeriod\x129\n" +
-	"\n" +
-	"started_at\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampR\tstartedAt\x125\n" +
-	"\bended_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\aendedAt\x12?\n" +
-	"\aoutcome\x18\x03 \x01(\tB%\x92A\"2 done, paused, aborted or expiredR\aoutcome\x12\x19\n" +
-	"\bgrant_id\x18\x04 \x01(\tR\agrantId\"\xe9\x04\n" +
+	"\v_ticket_urlJ\x04\b\x1e\x10.R\x0fwindow_start_atR\rwindow_end_atR\x0ewindow_versionR\x11work_scope_digestR\x10ack_requested_atR\x12ack_window_versionR\x0econsent_sourceR\x10consent_identityR\x10consent_decisionR\x0fwork_started_atR\rwork_grant_idR\x10work_grant_stateR\fwork_periodsR\rauth_revisionR!auto_bypass_cancelled_for_versionR\x10consent_revision\"\xe9\x04\n" +
 	"\x1cListMaintenanceEventsRequest\x12 \n" +
 	"\tpage_size\x18\x01 \x01(\x05H\x00R\bpageSize\x88\x01\x01\x12\"\n" +
 	"\n" +
@@ -3079,15 +2784,9 @@ const file_maintenance_event_proto_rawDesc = "" +
 	"\x1a\xd2\x01\x05bm_id\xd2\x01\x04code\xd2\x01\bseverityB\a\n" +
 	"\x05_codeB\n" +
 	"\n" +
-	"\b_comment\"\xc0\x02\n" +
+	"\b_comment\"\x92\x01\n" +
 	"\x1aAckMaintenanceEventRequest\x12^\n" +
-	"\bevent_id\x18\x01 \x01(\tBC\x92A@2>Maintenance event resource ID (format: maintenance-event.ULID)R\aeventId\x12\xae\x01\n" +
-	"\x0ewindow_version\x18\x02 \x01(\x05B\x81\x01\x92A~2|Window version being acknowledged. Required when the event has a maintenance window; may be omitted on a notice (no window).H\x00R\rwindowVersion\x88\x01\x01B\x11\n" +
-	"\x0f_window_version\"\x86\x02\n" +
-	"\"WithdrawMaintenanceEventAckRequest\x12^\n" +
-	"\bevent_id\x18\x01 \x01(\tBC\x92A@2>Maintenance event resource ID (format: maintenance-event.ULID)R\aeventId\x12]\n" +
-	"\x0ewindow_version\x18\x02 \x01(\x05B6\x92A321Window version whose acknowledgement is withdrawnR\rwindowVersion:!\x92A\x1e\n" +
-	"\x1c\xd2\x01\bevent_id\xd2\x01\x0ewindow_version\"=\n" +
+	"\bevent_id\x18\x01 \x01(\tBC\x92A@2>Maintenance event resource ID (format: maintenance-event.ULID)R\aeventIdJ\x04\b\x02\x10\x03R\x0ewindow_version\"=\n" +
 	"&AckMaintenanceEventsForInstanceRequest\x12\x13\n" +
 	"\x05bm_id\x18\x01 \x01(\tR\x04bmId\"b\n" +
 	"\x18MaintenanceEventResponse\x127\n" +
@@ -3186,7 +2885,7 @@ const file_maintenance_event_proto_rawDesc = "" +
 	"attachment\x12\x9f\x01\n" +
 	"\x0euploaded_parts\x18\x02 \x03(\v2/.firebird.api.v1.MaintenanceEventAttachmentPartBG\x92AD2BParts received so far; listed only while the attachment is PENDINGR\ruploadedParts:\x12\x92A\x0f\n" +
 	"\r\xd2\x01\n" +
-	"attachment2\xdb*\n" +
+	"attachment2\x90(\n" +
 	"\x17MaintenanceEventService\x12\x8d\x02\n" +
 	"\x15ListMaintenanceEvents\x12-.firebird.api.v1.ListMaintenanceEventsRequest\x1a..firebird.api.v1.ListMaintenanceEventsResponse\"\x94\x01\x92Av\n" +
 	"\bBreakfix\x12\x17List maintenance eventsJ?\n" +
@@ -3229,15 +2928,7 @@ const file_maintenance_event_proto_rawDesc = "" +
 	"+\x1a).firebird.api.v1.MaintenanceEventResponseb\x10\n" +
 	"\x0e\n" +
 	"\n" +
-	"BearerAuth\x12\x00\x82\xd3\xe4\x93\x02':\x01*\"\"/maintenance-events/{event_id}/ack\x12\xc8\x02\n" +
-	"\x1bWithdrawMaintenanceEventAck\x123.firebird.api.v1.WithdrawMaintenanceEventAckRequest\x1a).firebird.api.v1.MaintenanceEventResponse\"\xc8\x01\x92A\x8e\x01\n" +
-	"\bBreakfix\x124Withdraw the acknowledgement of a maintenance windowJ:\n" +
-	"\x03200\x123\n" +
-	"\x02OK\x12-\n" +
-	"+\x1a).firebird.api.v1.MaintenanceEventResponseb\x10\n" +
-	"\x0e\n" +
-	"\n" +
-	"BearerAuth\x12\x00\x82\xd3\xe4\x93\x020:\x01*\"+/maintenance-events/{event_id}/withdraw-ack\x12\xb5\x02\n" +
+	"BearerAuth\x12\x00\x82\xd3\xe4\x93\x02':\x01*\"\"/maintenance-events/{event_id}/ack\x12\xb5\x02\n" +
 	"\x1fAckMaintenanceEventsForInstance\x127.firebird.api.v1.AckMaintenanceEventsForInstanceRequest\x1a).firebird.api.v1.MaintenanceEventResponse\"\xad\x01\x92A\x87\x01\n" +
 	"\bBreakfix\x12-Acknowledge pending maintenance events for BMJ:\n" +
 	"\x03200\x123\n" +
@@ -3311,7 +3002,7 @@ func file_maintenance_event_proto_rawDescGZIP() []byte {
 }
 
 var file_maintenance_event_proto_enumTypes = make([]protoimpl.EnumInfo, 10)
-var file_maintenance_event_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
+var file_maintenance_event_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
 var file_maintenance_event_proto_goTypes = []any{
 	(MaintenanceEventCreatedByEnum_MaintenanceEventCreatedBy)(0),                 // 0: firebird.api.v1.MaintenanceEventCreatedByEnum.MaintenanceEventCreatedBy
 	(MaintenanceEventPriorityEnum_MaintenanceEventPriority)(0),                   // 1: firebird.api.v1.MaintenanceEventPriorityEnum.MaintenanceEventPriority
@@ -3336,37 +3027,35 @@ var file_maintenance_event_proto_goTypes = []any{
 	(*MaintenanceEventComment)(nil),                                              // 20: firebird.api.v1.MaintenanceEventComment
 	(*MaintenanceEventConversation)(nil),                                         // 21: firebird.api.v1.MaintenanceEventConversation
 	(*MaintenanceEvent)(nil),                                                     // 22: firebird.api.v1.MaintenanceEvent
-	(*MaintenanceWorkPeriod)(nil),                                                // 23: firebird.api.v1.MaintenanceWorkPeriod
-	(*ListMaintenanceEventsRequest)(nil),                                         // 24: firebird.api.v1.ListMaintenanceEventsRequest
-	(*ListMaintenanceEventsResponse)(nil),                                        // 25: firebird.api.v1.ListMaintenanceEventsResponse
-	(*GetMaintenanceEventRequest)(nil),                                           // 26: firebird.api.v1.GetMaintenanceEventRequest
-	(*GetMaintenanceEventResponse)(nil),                                          // 27: firebird.api.v1.GetMaintenanceEventResponse
-	(*AddMaintenanceEventCommentRequest)(nil),                                    // 28: firebird.api.v1.AddMaintenanceEventCommentRequest
-	(*MaintenanceEventCommentResponse)(nil),                                      // 29: firebird.api.v1.MaintenanceEventCommentResponse
-	(*CreateMaintenanceEventForInstanceRequest)(nil),                             // 30: firebird.api.v1.CreateMaintenanceEventForInstanceRequest
-	(*AckMaintenanceEventRequest)(nil),                                           // 31: firebird.api.v1.AckMaintenanceEventRequest
-	(*WithdrawMaintenanceEventAckRequest)(nil),                                   // 32: firebird.api.v1.WithdrawMaintenanceEventAckRequest
-	(*AckMaintenanceEventsForInstanceRequest)(nil),                               // 33: firebird.api.v1.AckMaintenanceEventsForInstanceRequest
-	(*MaintenanceEventResponse)(nil),                                             // 34: firebird.api.v1.MaintenanceEventResponse
-	(*MaintenanceEventAttachmentStateEnum)(nil),                                  // 35: firebird.api.v1.MaintenanceEventAttachmentStateEnum
-	(*MaintenanceEventAttachment)(nil),                                           // 36: firebird.api.v1.MaintenanceEventAttachment
-	(*MaintenanceEventAttachmentPart)(nil),                                       // 37: firebird.api.v1.MaintenanceEventAttachmentPart
-	(*StartMaintenanceEventAttachmentUploadRequest)(nil),                         // 38: firebird.api.v1.StartMaintenanceEventAttachmentUploadRequest
-	(*StartMaintenanceEventAttachmentUploadResponse)(nil),                        // 39: firebird.api.v1.StartMaintenanceEventAttachmentUploadResponse
-	(*CompleteMaintenanceEventAttachmentUploadRequest)(nil),                      // 40: firebird.api.v1.CompleteMaintenanceEventAttachmentUploadRequest
-	(*AbortMaintenanceEventAttachmentUploadRequest)(nil),                         // 41: firebird.api.v1.AbortMaintenanceEventAttachmentUploadRequest
-	(*MaintenanceEventAttachmentResponse)(nil),                                   // 42: firebird.api.v1.MaintenanceEventAttachmentResponse
-	(*ListMaintenanceEventAttachmentsRequest)(nil),                               // 43: firebird.api.v1.ListMaintenanceEventAttachmentsRequest
-	(*ListMaintenanceEventAttachmentsResponse)(nil),                              // 44: firebird.api.v1.ListMaintenanceEventAttachmentsResponse
-	(*GetMaintenanceEventAttachmentRequest)(nil),                                 // 45: firebird.api.v1.GetMaintenanceEventAttachmentRequest
-	(*GetMaintenanceEventAttachmentResponse)(nil),                                // 46: firebird.api.v1.GetMaintenanceEventAttachmentResponse
-	(*timestamppb.Timestamp)(nil),                                                // 47: google.protobuf.Timestamp
+	(*ListMaintenanceEventsRequest)(nil),                                         // 23: firebird.api.v1.ListMaintenanceEventsRequest
+	(*ListMaintenanceEventsResponse)(nil),                                        // 24: firebird.api.v1.ListMaintenanceEventsResponse
+	(*GetMaintenanceEventRequest)(nil),                                           // 25: firebird.api.v1.GetMaintenanceEventRequest
+	(*GetMaintenanceEventResponse)(nil),                                          // 26: firebird.api.v1.GetMaintenanceEventResponse
+	(*AddMaintenanceEventCommentRequest)(nil),                                    // 27: firebird.api.v1.AddMaintenanceEventCommentRequest
+	(*MaintenanceEventCommentResponse)(nil),                                      // 28: firebird.api.v1.MaintenanceEventCommentResponse
+	(*CreateMaintenanceEventForInstanceRequest)(nil),                             // 29: firebird.api.v1.CreateMaintenanceEventForInstanceRequest
+	(*AckMaintenanceEventRequest)(nil),                                           // 30: firebird.api.v1.AckMaintenanceEventRequest
+	(*AckMaintenanceEventsForInstanceRequest)(nil),                               // 31: firebird.api.v1.AckMaintenanceEventsForInstanceRequest
+	(*MaintenanceEventResponse)(nil),                                             // 32: firebird.api.v1.MaintenanceEventResponse
+	(*MaintenanceEventAttachmentStateEnum)(nil),                                  // 33: firebird.api.v1.MaintenanceEventAttachmentStateEnum
+	(*MaintenanceEventAttachment)(nil),                                           // 34: firebird.api.v1.MaintenanceEventAttachment
+	(*MaintenanceEventAttachmentPart)(nil),                                       // 35: firebird.api.v1.MaintenanceEventAttachmentPart
+	(*StartMaintenanceEventAttachmentUploadRequest)(nil),                         // 36: firebird.api.v1.StartMaintenanceEventAttachmentUploadRequest
+	(*StartMaintenanceEventAttachmentUploadResponse)(nil),                        // 37: firebird.api.v1.StartMaintenanceEventAttachmentUploadResponse
+	(*CompleteMaintenanceEventAttachmentUploadRequest)(nil),                      // 38: firebird.api.v1.CompleteMaintenanceEventAttachmentUploadRequest
+	(*AbortMaintenanceEventAttachmentUploadRequest)(nil),                         // 39: firebird.api.v1.AbortMaintenanceEventAttachmentUploadRequest
+	(*MaintenanceEventAttachmentResponse)(nil),                                   // 40: firebird.api.v1.MaintenanceEventAttachmentResponse
+	(*ListMaintenanceEventAttachmentsRequest)(nil),                               // 41: firebird.api.v1.ListMaintenanceEventAttachmentsRequest
+	(*ListMaintenanceEventAttachmentsResponse)(nil),                              // 42: firebird.api.v1.ListMaintenanceEventAttachmentsResponse
+	(*GetMaintenanceEventAttachmentRequest)(nil),                                 // 43: firebird.api.v1.GetMaintenanceEventAttachmentRequest
+	(*GetMaintenanceEventAttachmentResponse)(nil),                                // 44: firebird.api.v1.GetMaintenanceEventAttachmentResponse
+	(*timestamppb.Timestamp)(nil),                                                // 45: google.protobuf.Timestamp
 }
 var file_maintenance_event_proto_depIdxs = []int32{
 	7,  // 0: firebird.api.v1.MaintenanceEventCommentAuthor.type:type_name -> firebird.api.v1.MaintenanceEventCommentAuthorTypeEnum.MaintenanceEventCommentAuthorType
 	19, // 1: firebird.api.v1.MaintenanceEventComment.author:type_name -> firebird.api.v1.MaintenanceEventCommentAuthor
 	8,  // 2: firebird.api.v1.MaintenanceEventComment.kind:type_name -> firebird.api.v1.MaintenanceEventCommentKindEnum.MaintenanceEventCommentKind
-	47, // 3: firebird.api.v1.MaintenanceEventComment.created_at:type_name -> google.protobuf.Timestamp
+	45, // 3: firebird.api.v1.MaintenanceEventComment.created_at:type_name -> google.protobuf.Timestamp
 	20, // 4: firebird.api.v1.MaintenanceEventConversation.items:type_name -> firebird.api.v1.MaintenanceEventComment
 	0,  // 5: firebird.api.v1.MaintenanceEvent.created_by:type_name -> firebird.api.v1.MaintenanceEventCreatedByEnum.MaintenanceEventCreatedBy
 	1,  // 6: firebird.api.v1.MaintenanceEvent.priority:type_name -> firebird.api.v1.MaintenanceEventPriorityEnum.MaintenanceEventPriority
@@ -3374,68 +3063,59 @@ var file_maintenance_event_proto_depIdxs = []int32{
 	3,  // 8: firebird.api.v1.MaintenanceEvent.status:type_name -> firebird.api.v1.MaintenanceEventStatusEnum.MaintenanceEventStatus
 	5,  // 9: firebird.api.v1.MaintenanceEvent.ack_policy:type_name -> firebird.api.v1.MaintenanceEventAckPolicyEnum.MaintenanceEventAckPolicy
 	4,  // 10: firebird.api.v1.MaintenanceEvent.ack_status:type_name -> firebird.api.v1.MaintenanceEventAckStatusEnum.MaintenanceEventAckStatus
-	47, // 11: firebird.api.v1.MaintenanceEvent.ack_deadline_at:type_name -> google.protobuf.Timestamp
-	47, // 12: firebird.api.v1.MaintenanceEvent.acked_at:type_name -> google.protobuf.Timestamp
-	47, // 13: firebird.api.v1.MaintenanceEvent.created_at:type_name -> google.protobuf.Timestamp
-	47, // 14: firebird.api.v1.MaintenanceEvent.updated_at:type_name -> google.protobuf.Timestamp
-	47, // 15: firebird.api.v1.MaintenanceEvent.cleared_at:type_name -> google.protobuf.Timestamp
-	47, // 16: firebird.api.v1.MaintenanceEvent.bypassed_at:type_name -> google.protobuf.Timestamp
-	47, // 17: firebird.api.v1.MaintenanceEvent.window_start_at:type_name -> google.protobuf.Timestamp
-	47, // 18: firebird.api.v1.MaintenanceEvent.window_end_at:type_name -> google.protobuf.Timestamp
-	47, // 19: firebird.api.v1.MaintenanceEvent.ack_requested_at:type_name -> google.protobuf.Timestamp
-	47, // 20: firebird.api.v1.MaintenanceEvent.work_started_at:type_name -> google.protobuf.Timestamp
-	23, // 21: firebird.api.v1.MaintenanceEvent.work_periods:type_name -> firebird.api.v1.MaintenanceWorkPeriod
-	47, // 22: firebird.api.v1.MaintenanceWorkPeriod.started_at:type_name -> google.protobuf.Timestamp
-	47, // 23: firebird.api.v1.MaintenanceWorkPeriod.ended_at:type_name -> google.protobuf.Timestamp
-	6,  // 24: firebird.api.v1.ListMaintenanceEventsRequest.status:type_name -> firebird.api.v1.MaintenanceEventListStatusFilterEnum.MaintenanceEventListStatusFilter
-	47, // 25: firebird.api.v1.ListMaintenanceEventsRequest.updated_since:type_name -> google.protobuf.Timestamp
-	22, // 26: firebird.api.v1.ListMaintenanceEventsResponse.items:type_name -> firebird.api.v1.MaintenanceEvent
-	22, // 27: firebird.api.v1.GetMaintenanceEventResponse.event:type_name -> firebird.api.v1.MaintenanceEvent
-	21, // 28: firebird.api.v1.GetMaintenanceEventResponse.conversation:type_name -> firebird.api.v1.MaintenanceEventConversation
-	22, // 29: firebird.api.v1.MaintenanceEventCommentResponse.event:type_name -> firebird.api.v1.MaintenanceEvent
-	20, // 30: firebird.api.v1.MaintenanceEventCommentResponse.comment:type_name -> firebird.api.v1.MaintenanceEventComment
-	2,  // 31: firebird.api.v1.CreateMaintenanceEventForInstanceRequest.severity:type_name -> firebird.api.v1.MaintenanceEventSeverityEnum.MaintenanceEventSeverity
-	22, // 32: firebird.api.v1.MaintenanceEventResponse.event:type_name -> firebird.api.v1.MaintenanceEvent
-	9,  // 33: firebird.api.v1.MaintenanceEventAttachment.state:type_name -> firebird.api.v1.MaintenanceEventAttachmentStateEnum.MaintenanceEventAttachmentState
-	19, // 34: firebird.api.v1.MaintenanceEventAttachment.uploader:type_name -> firebird.api.v1.MaintenanceEventCommentAuthor
-	47, // 35: firebird.api.v1.MaintenanceEventAttachment.created_at:type_name -> google.protobuf.Timestamp
-	47, // 36: firebird.api.v1.MaintenanceEventAttachment.expires_at:type_name -> google.protobuf.Timestamp
-	47, // 37: firebird.api.v1.MaintenanceEventAttachment.completed_at:type_name -> google.protobuf.Timestamp
-	36, // 38: firebird.api.v1.StartMaintenanceEventAttachmentUploadResponse.attachment:type_name -> firebird.api.v1.MaintenanceEventAttachment
-	47, // 39: firebird.api.v1.StartMaintenanceEventAttachmentUploadResponse.expires_at:type_name -> google.protobuf.Timestamp
-	36, // 40: firebird.api.v1.MaintenanceEventAttachmentResponse.attachment:type_name -> firebird.api.v1.MaintenanceEventAttachment
-	36, // 41: firebird.api.v1.ListMaintenanceEventAttachmentsResponse.items:type_name -> firebird.api.v1.MaintenanceEventAttachment
-	36, // 42: firebird.api.v1.GetMaintenanceEventAttachmentResponse.attachment:type_name -> firebird.api.v1.MaintenanceEventAttachment
-	37, // 43: firebird.api.v1.GetMaintenanceEventAttachmentResponse.uploaded_parts:type_name -> firebird.api.v1.MaintenanceEventAttachmentPart
-	24, // 44: firebird.api.v1.MaintenanceEventService.ListMaintenanceEvents:input_type -> firebird.api.v1.ListMaintenanceEventsRequest
-	26, // 45: firebird.api.v1.MaintenanceEventService.GetMaintenanceEvent:input_type -> firebird.api.v1.GetMaintenanceEventRequest
-	28, // 46: firebird.api.v1.MaintenanceEventService.AddMaintenanceEventComment:input_type -> firebird.api.v1.AddMaintenanceEventCommentRequest
-	30, // 47: firebird.api.v1.MaintenanceEventService.CreateMaintenanceEventForInstance:input_type -> firebird.api.v1.CreateMaintenanceEventForInstanceRequest
-	31, // 48: firebird.api.v1.MaintenanceEventService.AckMaintenanceEvent:input_type -> firebird.api.v1.AckMaintenanceEventRequest
-	32, // 49: firebird.api.v1.MaintenanceEventService.WithdrawMaintenanceEventAck:input_type -> firebird.api.v1.WithdrawMaintenanceEventAckRequest
-	33, // 50: firebird.api.v1.MaintenanceEventService.AckMaintenanceEventsForInstance:input_type -> firebird.api.v1.AckMaintenanceEventsForInstanceRequest
-	38, // 51: firebird.api.v1.MaintenanceEventService.StartMaintenanceEventAttachmentUpload:input_type -> firebird.api.v1.StartMaintenanceEventAttachmentUploadRequest
-	40, // 52: firebird.api.v1.MaintenanceEventService.CompleteMaintenanceEventAttachmentUpload:input_type -> firebird.api.v1.CompleteMaintenanceEventAttachmentUploadRequest
-	41, // 53: firebird.api.v1.MaintenanceEventService.AbortMaintenanceEventAttachmentUpload:input_type -> firebird.api.v1.AbortMaintenanceEventAttachmentUploadRequest
-	43, // 54: firebird.api.v1.MaintenanceEventService.ListMaintenanceEventAttachments:input_type -> firebird.api.v1.ListMaintenanceEventAttachmentsRequest
-	45, // 55: firebird.api.v1.MaintenanceEventService.GetMaintenanceEventAttachment:input_type -> firebird.api.v1.GetMaintenanceEventAttachmentRequest
-	25, // 56: firebird.api.v1.MaintenanceEventService.ListMaintenanceEvents:output_type -> firebird.api.v1.ListMaintenanceEventsResponse
-	27, // 57: firebird.api.v1.MaintenanceEventService.GetMaintenanceEvent:output_type -> firebird.api.v1.GetMaintenanceEventResponse
-	29, // 58: firebird.api.v1.MaintenanceEventService.AddMaintenanceEventComment:output_type -> firebird.api.v1.MaintenanceEventCommentResponse
-	34, // 59: firebird.api.v1.MaintenanceEventService.CreateMaintenanceEventForInstance:output_type -> firebird.api.v1.MaintenanceEventResponse
-	34, // 60: firebird.api.v1.MaintenanceEventService.AckMaintenanceEvent:output_type -> firebird.api.v1.MaintenanceEventResponse
-	34, // 61: firebird.api.v1.MaintenanceEventService.WithdrawMaintenanceEventAck:output_type -> firebird.api.v1.MaintenanceEventResponse
-	34, // 62: firebird.api.v1.MaintenanceEventService.AckMaintenanceEventsForInstance:output_type -> firebird.api.v1.MaintenanceEventResponse
-	39, // 63: firebird.api.v1.MaintenanceEventService.StartMaintenanceEventAttachmentUpload:output_type -> firebird.api.v1.StartMaintenanceEventAttachmentUploadResponse
-	42, // 64: firebird.api.v1.MaintenanceEventService.CompleteMaintenanceEventAttachmentUpload:output_type -> firebird.api.v1.MaintenanceEventAttachmentResponse
-	42, // 65: firebird.api.v1.MaintenanceEventService.AbortMaintenanceEventAttachmentUpload:output_type -> firebird.api.v1.MaintenanceEventAttachmentResponse
-	44, // 66: firebird.api.v1.MaintenanceEventService.ListMaintenanceEventAttachments:output_type -> firebird.api.v1.ListMaintenanceEventAttachmentsResponse
-	46, // 67: firebird.api.v1.MaintenanceEventService.GetMaintenanceEventAttachment:output_type -> firebird.api.v1.GetMaintenanceEventAttachmentResponse
-	56, // [56:68] is the sub-list for method output_type
-	44, // [44:56] is the sub-list for method input_type
-	44, // [44:44] is the sub-list for extension type_name
-	44, // [44:44] is the sub-list for extension extendee
-	0,  // [0:44] is the sub-list for field type_name
+	45, // 11: firebird.api.v1.MaintenanceEvent.ack_deadline_at:type_name -> google.protobuf.Timestamp
+	45, // 12: firebird.api.v1.MaintenanceEvent.acked_at:type_name -> google.protobuf.Timestamp
+	45, // 13: firebird.api.v1.MaintenanceEvent.created_at:type_name -> google.protobuf.Timestamp
+	45, // 14: firebird.api.v1.MaintenanceEvent.updated_at:type_name -> google.protobuf.Timestamp
+	45, // 15: firebird.api.v1.MaintenanceEvent.cleared_at:type_name -> google.protobuf.Timestamp
+	45, // 16: firebird.api.v1.MaintenanceEvent.bypassed_at:type_name -> google.protobuf.Timestamp
+	6,  // 17: firebird.api.v1.ListMaintenanceEventsRequest.status:type_name -> firebird.api.v1.MaintenanceEventListStatusFilterEnum.MaintenanceEventListStatusFilter
+	45, // 18: firebird.api.v1.ListMaintenanceEventsRequest.updated_since:type_name -> google.protobuf.Timestamp
+	22, // 19: firebird.api.v1.ListMaintenanceEventsResponse.items:type_name -> firebird.api.v1.MaintenanceEvent
+	22, // 20: firebird.api.v1.GetMaintenanceEventResponse.event:type_name -> firebird.api.v1.MaintenanceEvent
+	21, // 21: firebird.api.v1.GetMaintenanceEventResponse.conversation:type_name -> firebird.api.v1.MaintenanceEventConversation
+	22, // 22: firebird.api.v1.MaintenanceEventCommentResponse.event:type_name -> firebird.api.v1.MaintenanceEvent
+	20, // 23: firebird.api.v1.MaintenanceEventCommentResponse.comment:type_name -> firebird.api.v1.MaintenanceEventComment
+	2,  // 24: firebird.api.v1.CreateMaintenanceEventForInstanceRequest.severity:type_name -> firebird.api.v1.MaintenanceEventSeverityEnum.MaintenanceEventSeverity
+	22, // 25: firebird.api.v1.MaintenanceEventResponse.event:type_name -> firebird.api.v1.MaintenanceEvent
+	9,  // 26: firebird.api.v1.MaintenanceEventAttachment.state:type_name -> firebird.api.v1.MaintenanceEventAttachmentStateEnum.MaintenanceEventAttachmentState
+	19, // 27: firebird.api.v1.MaintenanceEventAttachment.uploader:type_name -> firebird.api.v1.MaintenanceEventCommentAuthor
+	45, // 28: firebird.api.v1.MaintenanceEventAttachment.created_at:type_name -> google.protobuf.Timestamp
+	45, // 29: firebird.api.v1.MaintenanceEventAttachment.expires_at:type_name -> google.protobuf.Timestamp
+	45, // 30: firebird.api.v1.MaintenanceEventAttachment.completed_at:type_name -> google.protobuf.Timestamp
+	34, // 31: firebird.api.v1.StartMaintenanceEventAttachmentUploadResponse.attachment:type_name -> firebird.api.v1.MaintenanceEventAttachment
+	45, // 32: firebird.api.v1.StartMaintenanceEventAttachmentUploadResponse.expires_at:type_name -> google.protobuf.Timestamp
+	34, // 33: firebird.api.v1.MaintenanceEventAttachmentResponse.attachment:type_name -> firebird.api.v1.MaintenanceEventAttachment
+	34, // 34: firebird.api.v1.ListMaintenanceEventAttachmentsResponse.items:type_name -> firebird.api.v1.MaintenanceEventAttachment
+	34, // 35: firebird.api.v1.GetMaintenanceEventAttachmentResponse.attachment:type_name -> firebird.api.v1.MaintenanceEventAttachment
+	35, // 36: firebird.api.v1.GetMaintenanceEventAttachmentResponse.uploaded_parts:type_name -> firebird.api.v1.MaintenanceEventAttachmentPart
+	23, // 37: firebird.api.v1.MaintenanceEventService.ListMaintenanceEvents:input_type -> firebird.api.v1.ListMaintenanceEventsRequest
+	25, // 38: firebird.api.v1.MaintenanceEventService.GetMaintenanceEvent:input_type -> firebird.api.v1.GetMaintenanceEventRequest
+	27, // 39: firebird.api.v1.MaintenanceEventService.AddMaintenanceEventComment:input_type -> firebird.api.v1.AddMaintenanceEventCommentRequest
+	29, // 40: firebird.api.v1.MaintenanceEventService.CreateMaintenanceEventForInstance:input_type -> firebird.api.v1.CreateMaintenanceEventForInstanceRequest
+	30, // 41: firebird.api.v1.MaintenanceEventService.AckMaintenanceEvent:input_type -> firebird.api.v1.AckMaintenanceEventRequest
+	31, // 42: firebird.api.v1.MaintenanceEventService.AckMaintenanceEventsForInstance:input_type -> firebird.api.v1.AckMaintenanceEventsForInstanceRequest
+	36, // 43: firebird.api.v1.MaintenanceEventService.StartMaintenanceEventAttachmentUpload:input_type -> firebird.api.v1.StartMaintenanceEventAttachmentUploadRequest
+	38, // 44: firebird.api.v1.MaintenanceEventService.CompleteMaintenanceEventAttachmentUpload:input_type -> firebird.api.v1.CompleteMaintenanceEventAttachmentUploadRequest
+	39, // 45: firebird.api.v1.MaintenanceEventService.AbortMaintenanceEventAttachmentUpload:input_type -> firebird.api.v1.AbortMaintenanceEventAttachmentUploadRequest
+	41, // 46: firebird.api.v1.MaintenanceEventService.ListMaintenanceEventAttachments:input_type -> firebird.api.v1.ListMaintenanceEventAttachmentsRequest
+	43, // 47: firebird.api.v1.MaintenanceEventService.GetMaintenanceEventAttachment:input_type -> firebird.api.v1.GetMaintenanceEventAttachmentRequest
+	24, // 48: firebird.api.v1.MaintenanceEventService.ListMaintenanceEvents:output_type -> firebird.api.v1.ListMaintenanceEventsResponse
+	26, // 49: firebird.api.v1.MaintenanceEventService.GetMaintenanceEvent:output_type -> firebird.api.v1.GetMaintenanceEventResponse
+	28, // 50: firebird.api.v1.MaintenanceEventService.AddMaintenanceEventComment:output_type -> firebird.api.v1.MaintenanceEventCommentResponse
+	32, // 51: firebird.api.v1.MaintenanceEventService.CreateMaintenanceEventForInstance:output_type -> firebird.api.v1.MaintenanceEventResponse
+	32, // 52: firebird.api.v1.MaintenanceEventService.AckMaintenanceEvent:output_type -> firebird.api.v1.MaintenanceEventResponse
+	32, // 53: firebird.api.v1.MaintenanceEventService.AckMaintenanceEventsForInstance:output_type -> firebird.api.v1.MaintenanceEventResponse
+	37, // 54: firebird.api.v1.MaintenanceEventService.StartMaintenanceEventAttachmentUpload:output_type -> firebird.api.v1.StartMaintenanceEventAttachmentUploadResponse
+	40, // 55: firebird.api.v1.MaintenanceEventService.CompleteMaintenanceEventAttachmentUpload:output_type -> firebird.api.v1.MaintenanceEventAttachmentResponse
+	40, // 56: firebird.api.v1.MaintenanceEventService.AbortMaintenanceEventAttachmentUpload:output_type -> firebird.api.v1.MaintenanceEventAttachmentResponse
+	42, // 57: firebird.api.v1.MaintenanceEventService.ListMaintenanceEventAttachments:output_type -> firebird.api.v1.ListMaintenanceEventAttachmentsResponse
+	44, // 58: firebird.api.v1.MaintenanceEventService.GetMaintenanceEventAttachment:output_type -> firebird.api.v1.GetMaintenanceEventAttachmentResponse
+	48, // [48:59] is the sub-list for method output_type
+	37, // [37:48] is the sub-list for method input_type
+	37, // [37:37] is the sub-list for extension type_name
+	37, // [37:37] is the sub-list for extension extendee
+	0,  // [0:37] is the sub-list for field type_name
 }
 
 func init() { file_maintenance_event_proto_init() }
@@ -3445,19 +3125,18 @@ func file_maintenance_event_proto_init() {
 	}
 	file_maintenance_event_proto_msgTypes[9].OneofWrappers = []any{}
 	file_maintenance_event_proto_msgTypes[12].OneofWrappers = []any{}
-	file_maintenance_event_proto_msgTypes[14].OneofWrappers = []any{}
-	file_maintenance_event_proto_msgTypes[16].OneofWrappers = []any{}
-	file_maintenance_event_proto_msgTypes[20].OneofWrappers = []any{}
-	file_maintenance_event_proto_msgTypes[21].OneofWrappers = []any{}
-	file_maintenance_event_proto_msgTypes[26].OneofWrappers = []any{}
-	file_maintenance_event_proto_msgTypes[33].OneofWrappers = []any{}
+	file_maintenance_event_proto_msgTypes[13].OneofWrappers = []any{}
+	file_maintenance_event_proto_msgTypes[15].OneofWrappers = []any{}
+	file_maintenance_event_proto_msgTypes[19].OneofWrappers = []any{}
+	file_maintenance_event_proto_msgTypes[24].OneofWrappers = []any{}
+	file_maintenance_event_proto_msgTypes[31].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_maintenance_event_proto_rawDesc), len(file_maintenance_event_proto_rawDesc)),
 			NumEnums:      10,
-			NumMessages:   37,
+			NumMessages:   35,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
